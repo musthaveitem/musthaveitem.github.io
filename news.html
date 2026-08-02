@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>야간장 모니터 — 한국 대표주 실시간</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0e14;
+    --panel:#12161f;
+    --panel-2:#171c27;
+    --line:#232a38;
+    --text:#e8ecf4;
+    --muted:#8b94a7;
+    --up:#f04452;      /* 한국식: 상승 = 빨강 */
+    --down:#3182f6;    /* 한국식: 하락 = 파랑 */
+    --amber:#f5b942;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans KR',-apple-system,sans-serif;
+    min-height:100vh;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace}
+
+  /* ── 헤더 ── */
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;border-bottom:1px solid var(--line);
+    flex-wrap:wrap;gap:12px;
+    background:var(--panel);
+    position:sticky;top:0;z-index:50;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--up);
+    box-shadow:0 0 12px var(--up);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{50%{opacity:.4}}
+  .brand h1{font-size:17px;font-weight:700;letter-spacing:-.3px}
+  .brand h1 span{color:var(--muted);font-weight:500;font-size:13px;margin-left:8px}
+  .clocks{display:flex;gap:20px;align-items:center}
+  .clock{text-align:right}
+  .clock .label{font-size:11px;color:var(--muted);letter-spacing:.5px}
+  .clock .time{font-size:15px;font-weight:600}
+  .session{
+    padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;
+    border:1px solid var(--line);background:var(--panel-2);
+  }
+  .session.open{color:var(--up);border-color:rgba(240,68,82,.4)}
+  .session.closed{color:var(--muted)}
+
+  /* ── 레이아웃 ── */
+  main{max-width:1400px;margin:0 auto;padding:20px 24px 60px}
+  .tape{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+
+  .section-title{
+    display:flex;align-items:baseline;gap:10px;
+    margin:28px 0 12px;
+  }
+  .section-title h2{font-size:15px;font-weight:700;letter-spacing:-.2px}
+  .section-title .desc{font-size:12px;color:var(--muted)}
+
+  .grid{display:grid;gap:14px}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1100px){.grid.cols-4{grid-template-columns:repeat(2,1fr)}.grid.cols-3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.grid.cols-2,.grid.cols-3,.grid.cols-4{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;overflow:hidden;
+  }
+  .card .card-head{
+    padding:10px 14px;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .card .card-head .name{font-size:13px;font-weight:600}
+  .card .card-head .ticker{font-size:11px;color:var(--muted)}
+
+  .main-chart{height:520px}
+  .mini{height:220px}
+
+  /* ── 안내 배너 ── */
+  .notice{
+    background:var(--panel-2);border:1px solid var(--line);
+    border-left:3px solid var(--amber);
+    border-radius:8px;padding:14px 18px;
+    font-size:13px;line-height:1.7;color:var(--muted);
+    margin-bottom:20px;
+  }
+  .notice strong{color:var(--text)}
+  .notice .k-up{color:var(--up);font-weight:600}
+  .notice .k-down{color:var(--down);font-weight:600}
+
+  footer{
+    max-width:1400px;margin:0 auto;padding:20px 24px;
+    border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);line-height:1.7;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="dot" id="liveDot"></div>
+    <h1>야간장 모니터 <span>한국 대표주 · 미국시장 실시간</span></h1>
+  </div>
+  <div class="clocks">
+    <div class="clock">
+      <div class="label">서울 KST</div>
+      <div class="time mono" id="kstClock">--:--:--</div>
+    </div>
+    <div class="clock">
+      <div class="label">뉴욕 ET</div>
+      <div class="time mono" id="etClock">--:--:--</div>
+    </div>
+    <div class="session closed" id="sessionBadge">세션 확인 중…</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="notice">
+    <strong>이 대시보드 보는 법</strong> — 한국 개별 주식은 야간에 직접 거래되지 않으므로, 야간 시황은
+    ① <strong>EWY</strong>(미국 상장 한국 ETF)로 한국시장 전체의 야간 방향을,
+    ② 미국에 상장된 <strong>한국 대표주 ADR</strong>로 개별 종목 흐름을,
+    ③ <strong>달러/원 환율·미국 지수선물</strong>로 다음날 갭 방향을 봅니다.
+    색상은 한국 관례 기준 <span class="k-up">상승 빨강</span> / <span class="k-down">하락 파랑</span>이 아닌 TradingView 기본(상승 초록/하락 빨강)으로 표시되는 점 참고하세요.
+  </div>
+
+  <!-- 티커 테이프 -->
+  <div class="tape">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+      {
+        "symbols": [
+          {"proName":"AMEX:EWY","title":"EWY 한국 ETF"},
+          {"proName":"FX_IDC:USDKRW","title":"달러/원"},
+          {"proName":"CME_MINI:ES1!","title":"S&P500 선물"},
+          {"proName":"CME_MINI:NQ1!","title":"나스닥 선물"},
+          {"proName":"NYSE:CPNG","title":"쿠팡"},
+          {"proName":"NYSE:PKX","title":"포스코홀딩스"},
+          {"proName":"NYSE:KB","title":"KB금융"},
+          {"proName":"NYSE:SHG","title":"신한지주"}
+        ],
+        "showSymbolLogo": true,
+        "isTransparent": true,
+        "displayMode": "adaptive",
+        "colorTheme": "dark",
+        "locale": "kr"
+      }
+      </script>
+    </div>
+  </div>
+
+  <!-- 메인 차트: EWY -->
+  <div class="section-title">
+    <h2>한국시장 야간 프록시</h2>
+    <div class="desc">EWY — iShares MSCI South Korea ETF · 상단에서 심볼 변경 가능</div>
+  </div>
+  <div class="card main-chart">
+    <div class="tradingview-widget-container" style="height:100%">
+      <div id="main_chart" style="height:100%"></div>
+    </div>
+  </div>
+
+  <!-- 매크로 -->
+  <div class="section-title">
+    <h2>환율 · 지수선물</h2>
+    <div class="desc">다음날 코스피 갭 방향 판단용</div>
+  </div>
+  <div class="grid cols-3">
+    <div class="card mini"><div class="tv-mini" data-symbol="FX_IDC:USDKRW"></div></div>
+    <div class="card mini"><div class="tv-mini" data-symbol="CME_MINI:ES1!"></div></div>
+    <div class="card mini"><div class="tv-mini" data-symbol="CME_MINI:NQ1!"></div></div>
+  </div>
+
+  <!-- 한국 대표주 ADR -->
+  <div class="section-title">
+    <h2>한국 대표주 — 미국 상장 실시간</h2>
+    <div class="desc">NYSE 상장 ADR/원주 · 미국 정규장 09:30–16:00 ET (한국시간 밤 11:30–새벽 6:00, 서머타임 밤 10:30–새벽 5:00)</div>
+  </div>
+  <div class="grid cols-4">
+    <div class="card mini"><div class="tv-mini" data-symbol="NYSE:CPNG"></div></div>
+    <div class="card mini"><div class="tv-mini" data-symbol="NYSE:PKX"></div></div>
+    <div class="card mini"><div class="tv-mini" data-symbol="NYSE:KB"></div></div>
+    <div class="card mini"><div class="tv-mini" data-symbol="NYSE:SHG"></div></div>
+    <div class="card mini"><div class="tv-mini" data-symbol="NYSE:SKM"></div></div>
+    <div class="card mini"><div class="tv-mini" data-symbol="NYSE:KEP"></div></div>
+    <div class="card mini"><div class="tv-mini" data-symbol="NYSE:LPL"></div></div>
+    <div class="card mini"><div class="tv-mini" data-symbol="NASDAQ:GRRR"></div></div>
+  </div>
+
+  <!-- 반도체 연동 -->
+  <div class="section-title">
+    <h2>반도체 연동 지표</h2>
+    <div class="desc">삼성전자·SK하이닉스 다음날 방향 참고용 — 미국 반도체 흐름</div>
+  </div>
+  <div class="grid cols-3">
+    <div class="card mini"><div class="tv-mini" data-symbol="NASDAQ:NVDA"></div></div>
+    <div class="card mini"><div class="tv-mini" data-symbol="NASDAQ:MU"></div></div>
+    <div class="card mini"><div class="tv-mini" data-symbol="NASDAQ:SOXX"></div></div>
+  </div>
+
+</main>
+
+<footer>
+  시세 제공: TradingView 위젯 (무료 데이터는 거래소에 따라 실시간~15분 지연). 본 페이지는 정보 제공 목적이며 투자 판단의 책임은 이용자 본인에게 있습니다.<br>
+  참고: KOSPI200 야간선물(유렉스 연계)은 증권사 HTS/MTS에서 확인 가능하며, 무료 웹 시세로는 EWY가 가장 근접한 대체 지표입니다.
+</footer>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+  // ── 시계 & 세션 표시 ──
+  function updateClocks(){
+    const now = new Date();
+    const kst = now.toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour12:false});
+    const et  = now.toLocaleTimeString('ko-KR',{timeZone:'America/New_York',hour12:false});
+    document.getElementById('kstClock').textContent = kst;
+    document.getElementById('etClock').textContent  = et;
+
+    // 미국 정규장: 월~금 09:30~16:00 ET
+    const etParts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'numeric',hour12:false,weekday:'short'}).formatToParts(now);
+    const get = t => etParts.find(p=>p.type===t)?.value;
+    const day = get('weekday'), h = +get('hour'), m = +get('minute');
+    const mins = h*60+m;
+    const badge = document.getElementById('sessionBadge');
+    const weekday = !['Sat','Sun'].includes(day);
+    if(weekday && mins>=570 && mins<960){
+      badge.textContent='● 미국 정규장 진행 중'; badge.className='session open';
+    } else if(weekday && mins>=240 && mins<570){
+      badge.textContent='미국 프리마켓'; badge.className='session open';
+    } else if(weekday && mins>=960 && mins<1200){
+      badge.textContent='미국 애프터마켓'; badge.className='session open';
+    } else {
+      badge.textContent='미국장 휴장'; badge.className='session closed';
+    }
+  }
+  updateClocks(); setInterval(updateClocks,1000);
+
+  // ── 메인 차트 (심볼 변경 가능한 고급 차트) ──
+  new TradingView.widget({
+    container_id:"main_chart",
+    autosize:true,
+    symbol:"AMEX:EWY",
+    interval:"15",
+    timezone:"Asia/Seoul",
+    theme:"dark",
+    style:"1",
+    locale:"kr",
+    toolbar_bg:"#12161f",
+    enable_publishing:false,
+    withdateranges:true,
+    allow_symbol_change:true,
+    details:true,
+    hide_side_toolbar:false,
+    studies:["Volume@tv-basicstudies"]
+  });
+
+  // ── 미니 심볼 차트들 ──
+  document.querySelectorAll('.tv-mini').forEach(el=>{
+    const symbol = el.dataset.symbol;
+    const container = document.createElement('div');
+    container.className='tradingview-widget-container';
+    container.style.height='100%';
+    const inner = document.createElement('div');
+    inner.className='tradingview-widget-container__widget';
+    inner.style.height='100%';
+    container.appendChild(inner);
+    const script = document.createElement('script');
+    script.src='https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';
+    script.async=true;
+    script.innerHTML=JSON.stringify({
+      symbol:symbol,
+      width:"100%",
+      height:"100%",
+      locale:"kr",
+      dateRange:"1D",
+      colorTheme:"dark",
+      isTransparent:true,
+      autosize:true
+    });
+    container.appendChild(script);
+    el.style.height='100%';
+    el.appendChild(container);
+  });
+</script>
+
+</body>
+</html>
