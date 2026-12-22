@@ -1,1412 +1,413 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>나라앵글선반 - 조립식 앵글선반 전문</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<title>나라앵글선반 | 경량랙·스피드랙·중량랙·파렛트랙 맞춤 제작</title>
+<meta name="claude:search" content="나라앵글선반 회사 홈페이지. 앵글선반 여섯 종류를 실제 크기 비율로 보여주고, 가로·깊이·높이를 직접 조절해 선반을 설계한 뒤 견적을 요청하는 한 페이지 웹사이트. 오렌지와 네이비, 3D 제품 이미지.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="국내에서 생산하는 앵글선반 전문기업. 경량랙, 스피드랙, 중량랙, 볼트앵글, 파렛트랙, 세탁기·건조기 선반을 원하는 치수로 맞춤 제작해 전국 무료배송합니다. 당일 견적 1811-2675">
+<link rel="canonical" href="https://nrcorp.co.kr/">
+<meta name="theme-color" content="#ff752a">
+<meta name="format-detection" content="telephone=no">
+<!-- 네이버·구글 소유확인 코드를 발급받으면 아래 두 줄의 주석을 풀고 content에 넣으세요 -->
+<!-- <meta name="naver-site-verification" content=""> -->
+<!-- <meta name="google-site-verification" content=""> -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="나라앵글선반">
+<meta property="og:title" content="공간을 재면 선반이 됩니다 | 나라앵글선반">
+<meta property="og:description" content="치수를 넣어 직접 설계해 보세요. 국내 생산, 맞춤 제작, 전국 무료배송.">
+<meta property="og:url" content="https://nrcorp.co.kr/">
+<meta property="og:image" content="https://nrcorp.co.kr/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff6414'/%3E%3Cpath d='M8 5v22M24 5v22M8 10h16M8 21h16' stroke='%230d1833' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/suit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-m.webp" media="(max-width:760px)" fetchpriority="high">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"나라앵글선반","legalName":"나라","url":"https://nrcorp.co.kr/","image":"https://nrcorp.co.kr/img/og.jpg","telephone":"+82-1811-2675","email":"narastore@kakao.com","taxID":"649-66-00188","address":{"@type":"PostalAddress","streetAddress":"늘을2로 20, 805호 (호평동, CH리베로빌딩)","addressLocality":"남양주시","addressRegion":"경기도","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"17:00"}],"areaServed":"KR","knowsAbout":["경량랙","스피드랙","중량랙","볼트앵글","파렛트랙","세탁기 건조기 선반"]}
+</script>
 <style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-:root {
-  --primary: #1B2A4A;
-  --accent: #E8712B;
-  --accent-light: #F59E4B;
-  --dark: #0D1117;
-  --light: #F7F8FA;
-  --gray-100: #F0F1F3;
-  --gray-200: #E2E4E8;
-  --gray-300: #C8CCD4;
-  --gray-500: #6B7280;
-  --gray-700: #374151;
-  --white: #FFFFFF;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-  --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
-  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
-  --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
-  --radius: 12px;
-  --radius-lg: 20px;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Noto Sans KR', sans-serif;
-  color: var(--gray-700);
-  background: var(--white);
-  overflow-x: hidden;
-  line-height: 1.7;
-}
-
-/* ===== UTILITY ===== */
-.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.section-label {
-  font-family: 'Outfit', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 12px;
-}
-.section-title {
-  font-size: clamp(28px, 4vw, 42px);
-  font-weight: 800;
-  color: var(--primary);
-  line-height: 1.3;
-  margin-bottom: 16px;
-}
-.section-desc {
-  font-size: 16px;
-  color: var(--gray-500);
-  max-width: 560px;
-  line-height: 1.8;
-}
-
-/* ===== HEADER / NAV ===== */
-.header {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 1000;
-  background: rgba(255,255,255,0.92);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(0,0,0,0.06);
-  transition: all 0.3s ease;
-}
-.header.scrolled {
-  box-shadow: var(--shadow-md);
-}
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 72px;
-}
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-.logo-icon {
-  width: 42px; height: 42px;
-  background: var(--accent);
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-.logo-icon::before {
-  content: '';
-  position: absolute;
-  top: 8px; left: 8px; right: 8px; bottom: 8px;
-  border: 2.5px solid white;
-  border-radius: 3px;
-}
-.logo-icon::after {
-  content: '';
-  position: absolute;
-  top: 50%; left: 50%;
-  width: 2.5px; height: 60%;
-  background: white;
-  transform: translate(-50%, -50%);
-}
-.logo-text {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--primary);
-  letter-spacing: -0.5px;
-}
-.logo-text span { color: var(--accent); }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  list-style: none;
-}
-.nav-links a {
-  text-decoration: none;
-  color: var(--gray-700);
-  font-size: 15px;
-  font-weight: 500;
-  transition: color 0.2s;
-  position: relative;
-}
-.nav-links a:hover { color: var(--accent); }
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -4px; left: 0;
-  width: 0; height: 2px;
-  background: var(--accent);
-  transition: width 0.3s ease;
-}
-.nav-links a:hover::after { width: 100%; }
-
-.nav-cta {
-  background: var(--accent) !important;
-  color: white !important;
-  padding: 10px 24px;
-  border-radius: 8px;
-  font-weight: 600 !important;
-  transition: all 0.2s !important;
-}
-.nav-cta:hover {
-  background: var(--accent-light) !important;
-  transform: translateY(-1px);
-}
-.nav-cta::after { display: none !important; }
-
-.mobile-menu-btn {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-}
-.mobile-menu-btn span {
-  width: 24px; height: 2px;
-  background: var(--primary);
-  border-radius: 2px;
-  transition: 0.3s;
-}
-
-/* ===== HERO ===== */
-.hero {
-  padding: 140px 0 100px;
-  background: linear-gradient(165deg, #F7F8FA 0%, #FFFFFF 40%, #FFF8F2 100%);
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -200px; right: -200px;
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(232,113,43,0.06) 0%, transparent 70%);
-  border-radius: 50%;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gray-200), transparent);
-}
-.hero .container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-}
-.hero-content { position: relative; z-index: 2; }
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(232,113,43,0.08);
-  border: 1px solid rgba(232,113,43,0.15);
-  padding: 8px 16px;
-  border-radius: 100px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 24px;
-  animation: fadeInUp 0.8s ease;
-}
-.hero-badge::before {
-  content: '';
-  width: 6px; height: 6px;
-  background: var(--accent);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-.hero-title {
-  font-size: clamp(36px, 5.5vw, 56px);
-  font-weight: 900;
-  color: var(--primary);
-  line-height: 1.2;
-  margin-bottom: 20px;
-  letter-spacing: -1px;
-  animation: fadeInUp 0.8s ease 0.1s both;
-}
-.hero-title .highlight {
-  color: var(--accent);
-  position: relative;
-}
-.hero-title .highlight::after {
-  content: '';
-  position: absolute;
-  bottom: 4px; left: 0; right: 0;
-  height: 8px;
-  background: rgba(232,113,43,0.15);
-  border-radius: 4px;
-  z-index: -1;
-}
-.hero-desc {
-  font-size: 17px;
-  color: var(--gray-500);
-  line-height: 1.9;
-  margin-bottom: 36px;
-  max-width: 480px;
-  animation: fadeInUp 0.8s ease 0.2s both;
-}
-.hero-actions {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  animation: fadeInUp 0.8s ease 0.3s both;
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 32px;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  border: none;
-}
-.btn-primary {
-  background: var(--accent);
-  color: white;
-  box-shadow: 0 4px 16px rgba(232,113,43,0.3);
-}
-.btn-primary:hover {
-  background: #D4641F;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(232,113,43,0.4);
-}
-.btn-outline {
-  background: transparent;
-  color: var(--primary);
-  border: 2px solid var(--gray-200);
-}
-.btn-outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.hero-visual {
-  position: relative;
-  animation: fadeInUp 0.8s ease 0.4s both;
-}
-.hero-visual-card {
-  background: var(--white);
-  border-radius: var(--radius-lg);
-  padding: 40px;
-  box-shadow: var(--shadow-xl);
-  position: relative;
-  overflow: hidden;
-}
-.hero-visual-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-light));
-}
-.shelf-illustration {
-  width: 100%;
-  aspect-ratio: 4/3;
-  background: var(--gray-100);
-  border-radius: var(--radius);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-.shelf-svg { width: 80%; height: 80%; }
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 24px;
-}
-.hero-stat {
-  text-align: center;
-  padding: 16px 8px;
-  background: var(--gray-100);
-  border-radius: var(--radius);
-}
-.hero-stat-num {
-  font-family: 'Outfit', sans-serif;
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--accent);
-}
-.hero-stat-label {
-  font-size: 12px;
-  color: var(--gray-500);
-  margin-top: 4px;
-}
-
-/* ===== TRUST BAR ===== */
-.trust-bar {
-  padding: 48px 0;
-  background: var(--white);
-  border-bottom: 1px solid var(--gray-100);
-}
-.trust-items {
-  display: flex;
-  justify-content: center;
-  gap: 48px;
-  flex-wrap: wrap;
-}
-.trust-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 15px;
-  color: var(--gray-500);
-  font-weight: 500;
-}
-.trust-icon {
-  width: 40px; height: 40px;
-  background: var(--gray-100);
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-}
-
-/* ===== PRODUCTS ===== */
-.products {
-  padding: 100px 0;
-  background: var(--white);
-}
-.products-header {
-  text-align: center;
-  margin-bottom: 60px;
-}
-.products-header .section-desc {
-  margin: 0 auto;
-}
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-}
-.product-card {
-  background: var(--white);
-  border: 1px solid var(--gray-200);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transition: all 0.4s ease;
-  cursor: pointer;
-  position: relative;
-}
-.product-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--accent);
-}
-.product-card::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transition: transform 0.4s ease;
-}
-.product-card:hover::after { transform: scaleX(1); }
-.product-thumb {
-  height: 200px;
-  background: var(--gray-100);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-.product-thumb svg { width: 60%; height: 60%; opacity: 0.8; }
-.product-tag {
-  position: absolute;
-  top: 12px; left: 12px;
-  padding: 4px 12px;
-  background: var(--accent);
-  color: white;
-  font-size: 11px;
-  font-weight: 700;
-  border-radius: 6px;
-  letter-spacing: 0.5px;
-}
-.product-info { padding: 24px; }
-.product-name {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 8px;
-}
-.product-desc {
-  font-size: 14px;
-  color: var(--gray-500);
-  line-height: 1.6;
-  margin-bottom: 16px;
-}
-.product-features {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.product-feature {
-  padding: 4px 10px;
-  background: var(--gray-100);
-  border-radius: 6px;
-  font-size: 12px;
-  color: var(--gray-700);
-  font-weight: 500;
-}
-
-/* ===== WHY US ===== */
-.why-us {
-  padding: 100px 0;
-  background: var(--primary);
-  color: white;
-  position: relative;
-  overflow: hidden;
-}
-.why-us::before {
-  content: '';
-  position: absolute;
-  top: -100px; right: -100px;
-  width: 400px; height: 400px;
-  background: radial-gradient(circle, rgba(232,113,43,0.15) 0%, transparent 70%);
-  border-radius: 50%;
-}
-.why-us .section-label { color: var(--accent-light); }
-.why-us .section-title { color: white; }
-.why-us .section-desc { color: rgba(255,255,255,0.6); }
-.why-header { margin-bottom: 60px; }
-.why-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-}
-.why-card {
-  padding: 36px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius-lg);
-  transition: all 0.3s ease;
-}
-.why-card:hover {
-  background: rgba(255,255,255,0.08);
-  transform: translateY(-4px);
-}
-.why-card-icon {
-  width: 56px; height: 56px;
-  background: rgba(232,113,43,0.15);
-  border-radius: 14px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 26px;
-  margin-bottom: 20px;
-}
-.why-card-title {
-  font-size: 19px;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 10px;
-}
-.why-card-desc {
-  font-size: 14px;
-  color: rgba(255,255,255,0.55);
-  line-height: 1.8;
-}
-
-/* ===== QUOTE / CTA ===== */
-.quote-section {
-  padding: 100px 0;
-  background: linear-gradient(180deg, #FFFAF6 0%, var(--white) 100%);
-}
-.quote-card {
-  background: var(--white);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.quote-info {
-  padding: 60px;
-}
-.quote-info .section-title {
-  margin-bottom: 20px;
-}
-.quote-steps {
-  list-style: none;
-  margin: 32px 0;
-}
-.quote-step {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  margin-bottom: 20px;
-}
-.quote-step-num {
-  flex-shrink: 0;
-  width: 32px; height: 32px;
-  background: var(--accent);
-  color: white;
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Outfit', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-}
-.quote-step-text {
-  font-size: 15px;
-  color: var(--gray-700);
-  padding-top: 4px;
-}
-.quote-step-text strong { color: var(--primary); }
-.quote-form-wrap {
-  background: var(--primary);
-  padding: 60px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.quote-form-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 24px;
-}
-.form-group { margin-bottom: 16px; }
-.form-group label {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: rgba(255,255,255,0.7);
-  margin-bottom: 6px;
-}
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 12px 16px;
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 8px;
-  background: rgba(255,255,255,0.06);
-  color: white;
-  font-size: 14px;
-  font-family: inherit;
-  transition: all 0.2s;
-  outline: none;
-}
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: rgba(255,255,255,0.35);
-}
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color: var(--accent);
-  background: rgba(255,255,255,0.1);
-}
-.form-group select option { color: var(--dark); }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.btn-submit {
-  width: 100%;
-  padding: 14px;
-  background: var(--accent);
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  margin-top: 8px;
-  transition: all 0.3s;
-}
-.btn-submit:hover {
-  background: var(--accent-light);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(232,113,43,0.4);
-}
-
-/* ===== CONTACT / FOOTER INFO ===== */
-.contact-section {
-  padding: 80px 0;
-  background: var(--gray-100);
-}
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-}
-.contact-card {
-  background: var(--white);
-  padding: 32px;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  text-align: center;
-}
-.contact-card-icon {
-  width: 52px; height: 52px;
-  background: rgba(232,113,43,0.08);
-  border-radius: 14px;
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 16px;
-  font-size: 24px;
-}
-.contact-card-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 8px;
-}
-.contact-card-desc {
-  font-size: 14px;
-  color: var(--gray-500);
-  line-height: 1.7;
-}
-.contact-card-highlight {
-  font-family: 'Outfit', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 4px;
-}
-
-/* ===== FOOTER ===== */
-.footer {
-  background: var(--dark);
-  color: rgba(255,255,255,0.5);
-  padding: 60px 0 40px;
-}
-.footer-top {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 40px;
-  padding-bottom: 40px;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-.footer-brand .logo-text { color: white; }
-.footer-desc {
-  font-size: 14px;
-  line-height: 1.8;
-  margin-top: 16px;
-  color: rgba(255,255,255,0.4);
-}
-.footer-col-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 16px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-.footer-col ul {
-  list-style: none;
-}
-.footer-col ul li {
-  margin-bottom: 10px;
-}
-.footer-col ul li a {
-  color: rgba(255,255,255,0.4);
-  text-decoration: none;
-  font-size: 14px;
-  transition: color 0.2s;
-}
-.footer-col ul li a:hover { color: var(--accent); }
-.footer-info {
-  margin-top: 16px;
-  font-size: 13px;
-  line-height: 2;
-  color: rgba(255,255,255,0.35);
-}
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 24px;
-  font-size: 13px;
-}
-.footer-bottom a {
-  color: rgba(255,255,255,0.4);
-  text-decoration: none;
-}
-.footer-bottom a:hover { color: var(--accent); }
-
-/* ===== SCROLL TO TOP ===== */
-.scroll-top {
-  position: fixed;
-  bottom: 24px; right: 24px;
-  width: 48px; height: 48px;
-  background: var(--accent);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  font-size: 20px;
-  cursor: pointer;
-  box-shadow: var(--shadow-md);
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.3s ease;
-  z-index: 999;
-  display: flex; align-items: center; justify-content: center;
-}
-.scroll-top.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.scroll-top:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-
-/* ===== ANIMATIONS ===== */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-.fade-in {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.7s ease;
-}
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 1024px) {
-  .hero .container { grid-template-columns: 1fr; gap: 40px; }
-  .hero-visual { max-width: 520px; }
-  .quote-card { grid-template-columns: 1fr; }
-  .footer-top { grid-template-columns: 1fr; gap: 32px; }
-}
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-  .mobile-menu-btn { display: flex; }
-  .hero { padding: 120px 0 60px; }
-  .hero-title { font-size: 32px; }
-  .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .trust-items { gap: 24px; }
-  .quote-info, .quote-form-wrap { padding: 36px; }
-  .form-row { grid-template-columns: 1fr; }
-  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
-}
-@media (max-width: 480px) {
-  .hero-actions { flex-direction: column; }
-  .btn { justify-content: center; width: 100%; }
-  .contact-grid { grid-template-columns: 1fr; }
-}
-
-/* ===== MOBILE NAV ===== */
-.mobile-nav {
-  display: none;
-  position: fixed;
-  top: 72px; left: 0; right: 0;
-  background: var(--white);
-  padding: 20px 24px;
-  box-shadow: var(--shadow-lg);
-  z-index: 999;
-  border-top: 1px solid var(--gray-100);
-}
-.mobile-nav.open { display: block; }
-.mobile-nav a {
-  display: block;
-  padding: 14px 0;
-  color: var(--gray-700);
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 500;
-  border-bottom: 1px solid var(--gray-100);
-}
-.mobile-nav a:last-child { border: none; }
-.mobile-nav a:hover { color: var(--accent); }
+@font-face{font-family:SUIT;src:url(fonts/suit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--o:#ff752a;--n:#0d1833;--n2:#2c3655;--p:#e6eaee;--w:#fff;--mute:#4d5870;--line:#c3cad4;
+--f:SUIT,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--g:clamp(20px,4vw,64px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:500 17px/1.65 var(--f);letter-spacing:-.015em;color:var(--n);background:var(--w);word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+img,svg{display:block;max-width:100%}
+a{color:inherit}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+h1,h2{font-weight:800;letter-spacing:-.055em;line-height:1.08}
+h2{font-size:clamp(36px,5.4vw,84px)}
+h3{font-weight:800;letter-spacing:-.045em;line-height:1.15}
+:focus-visible{outline:3px solid var(--n);outline-offset:3px}
+.navy :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 16px;z-index:99}.skip:focus{left:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;background:var(--n);color:#fff;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--n)}
+.btn:active{transform:translateY(1px)}
+.txt{font-weight:700;text-underline-offset:6px;text-decoration-thickness:2px}
+.txt:hover{text-decoration-thickness:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 
-<!-- ===== HEADER ===== -->
-<header class="header" id="header">
-  <div class="container">
-    <nav class="nav">
-      <a href="#" class="logo">
-        <div class="logo-icon"></div>
-        <div class="logo-text">나라<span>앵글선반</span></div>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#products">제품안내</a></li>
-        <li><a href="#why">회사소개</a></li>
-        <li><a href="#quote">견적문의</a></li>
-        <li><a href="#contact">고객센터</a></li>
-        <li><a href="#quote" class="nav-cta">무료 견적받기</a></li>
-      </ul>
-      <button class="mobile-menu-btn" onclick="toggleMobile()">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
-  </div>
+<style>
+.hd{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:32px;padding:20px var(--g)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.05em;text-decoration:none}
+.logo svg{width:26px;height:30px}
+.hd nav{margin-left:auto;display:flex;gap:4px}
+.hd nav a{padding:10px 14px;font-weight:700;font-size:16px;text-decoration:none}
+.hd nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.hero{position:relative;background:var(--o);height:100svh;min-height:max(620px,52vw);max-height:max(980px,54vw);overflow:hidden}
+.scene{position:absolute;left:0;right:0;bottom:-3.2vw;aspect-ratio:2200/1238}
+.scene img{width:100%;height:100%;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+.scene a{position:absolute;top:86.2%;transform:translateX(-50%);padding:10px 6px;font-weight:700;font-size:clamp(13px,1.15vw,18px);line-height:1.2;white-space:nowrap;text-decoration:none}
+.scene a::before{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:100%;width:var(--rw);height:var(--rh)}
+.scene a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.say{position:relative;z-index:2;padding:clamp(84px,10.5svh,140px) var(--g) 0;pointer-events:none}
+.say>*{pointer-events:auto}
+.hero h1{font-size:min(6.5vw,10.8svh);width:max-content;max-width:100%}
+.say p{margin-top:min(1.6vw,2.4svh);font-size:clamp(16px,1.35vw,21px);font-weight:600;line-height:1.55;max-width:32em}
+.act{display:flex;align-items:center;gap:28px;margin-top:min(2vw,3svh)}
+.m{display:none}
+@media(max-width:760px){
+.hd{padding:14px 20px}.hd nav a:not(.tel){display:none}.hd nav .tel{padding-right:0}
+.hero{height:auto;min-height:0;max-height:none}
+.say{padding:92px 20px 0}.hero h1{font-size:15.2vw}.say p{font-size:17px;margin-top:18px}.act{margin-top:24px;gap:22px}
+.scene{position:relative;bottom:0;aspect-ratio:1080/1800;margin-top:-62vw}
+.scene img{-webkit-mask:linear-gradient(transparent 12%,#000 42%);mask:linear-gradient(transparent 12%,#000 42%)}
+.scene a{font-size:14px;top:86%}.d{display:none}.m{display:block}}
+</style>
+<header class="hd" id="top">
+ <a class="logo" href="#top"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M3 0v30M23 0v30M3 7h20M3 22h20" stroke="currentColor" stroke-width="5" fill="none"/></svg>나라앵글선반</a>
+ <nav aria-label="주요 메뉴"><a href="#design">선반 설계</a><a href="#products">제품</a><a href="#why">회사소개</a><a href="#quote">견적문의</a><a class="tel" href="tel:18112675">1811-2675</a></nav>
 </header>
-<div class="mobile-nav" id="mobileNav">
-  <a href="#products" onclick="closeMobile()">제품안내</a>
-  <a href="#why" onclick="closeMobile()">회사소개</a>
-  <a href="#quote" onclick="closeMobile()">견적문의</a>
-  <a href="#contact" onclick="closeMobile()">고객센터</a>
-</div>
-
-<!-- ===== HERO ===== -->
+<main id="main">
 <section class="hero">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-badge">🏭 국내 제조 · 전국 무료배송</div>
-      <h1 class="hero-title">
-        공간을 채우는<br>
-        <span class="highlight">앵글선반</span> 전문기업
-      </h1>
-      <p class="hero-desc">
-        경량랙부터 중량랙, 스피드랙까지.<br>
-        가정용·산업용 맞춤 앵글선반을 합리적인 가격으로 제공합니다.<br>
-        전국 어디서나 빠른 배송과 설치를 약속드립니다.
-      </p>
-      <div class="hero-actions">
-        <a href="#quote" class="btn btn-primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          무료 견적 요청
-        </a>
-        <a href="#products" class="btn btn-outline">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          제품 둘러보기
-        </a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-visual-card">
-        <div class="shelf-illustration">
-          <svg class="shelf-svg" viewBox="0 0 300 220" fill="none">
-            <!-- Angle shelf illustration -->
-            <rect x="40" y="20" width="8" height="200" rx="2" fill="#1B2A4A"/>
-            <rect x="252" y="20" width="8" height="200" rx="2" fill="#1B2A4A"/>
-            <!-- Shelves -->
-            <rect x="38" y="20" width="224" height="6" rx="1" fill="#E8712B"/>
-            <rect x="38" y="70" width="224" height="6" rx="1" fill="#E8712B"/>
-            <rect x="38" y="120" width="224" height="6" rx="1" fill="#E8712B"/>
-            <rect x="38" y="170" width="224" height="6" rx="1" fill="#E8712B"/>
-            <rect x="38" y="214" width="224" height="6" rx="1" fill="#E8712B"/>
-            <!-- Items on shelves -->
-            <rect x="60" y="32" width="40" height="36" rx="4" fill="#F0F1F3" stroke="#C8CCD4" stroke-width="1"/>
-            <rect x="110" y="42" width="30" height="26" rx="4" fill="#FFF8F2" stroke="#F59E4B" stroke-width="1"/>
-            <rect x="160" y="36" width="50" height="32" rx="4" fill="#F0F1F3" stroke="#C8CCD4" stroke-width="1"/>
-            <rect x="60" y="82" width="60" height="36" rx="4" fill="#FFF8F2" stroke="#F59E4B" stroke-width="1"/>
-            <rect x="140" y="86" width="35" height="32" rx="4" fill="#F0F1F3" stroke="#C8CCD4" stroke-width="1"/>
-            <rect x="190" y="80" width="45" height="38" rx="4" fill="#F7F8FA" stroke="#C8CCD4" stroke-width="1"/>
-            <rect x="65" y="132" width="80" height="36" rx="4" fill="#F0F1F3" stroke="#C8CCD4" stroke-width="1"/>
-            <rect x="160" y="136" width="70" height="32" rx="4" fill="#FFF8F2" stroke="#F59E4B" stroke-width="1"/>
-            <rect x="60" y="180" width="45" height="32" rx="4" fill="#F7F8FA" stroke="#C8CCD4" stroke-width="1"/>
-            <rect x="115" y="184" width="55" height="28" rx="4" fill="#F0F1F3" stroke="#C8CCD4" stroke-width="1"/>
-            <rect x="185" y="178" width="50" height="34" rx="4" fill="#FFF8F2" stroke="#F59E4B" stroke-width="1"/>
-            <!-- Bolts -->
-            <circle cx="44" cy="72" r="3" fill="#C8CCD4"/>
-            <circle cx="256" cy="72" r="3" fill="#C8CCD4"/>
-            <circle cx="44" cy="122" r="3" fill="#C8CCD4"/>
-            <circle cx="256" cy="122" r="3" fill="#C8CCD4"/>
-            <circle cx="44" cy="172" r="3" fill="#C8CCD4"/>
-            <circle cx="256" cy="172" r="3" fill="#C8CCD4"/>
-          </svg>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <div class="hero-stat-num">7+</div>
-            <div class="hero-stat-label">업력 (년)</div>
-          </div>
-          <div class="hero-stat">
-            <div class="hero-stat-num">100%</div>
-            <div class="hero-stat-label">국내 생산</div>
-          </div>
-          <div class="hero-stat">
-            <div class="hero-stat-num">전국</div>
-            <div class="hero-stat-label">무료배송</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+ <div class="say">
+  <h1>공간을 재면<br>선반이 됩니다</h1>
+  <p>세탁실 선반부터 물류창고 파렛트랙까지,<br>국내에서 생산해 전국 무료로 배송합니다.</p>
+  <div class="act"><a class="btn" href="#design">내 선반 설계하기</a><a class="txt" href="#quote">무료 견적</a></div>
+ </div>
+ <div class="scene">
+  <picture><source media="(max-width:760px)" srcset="img/hero-m.webp" width="1080" height="1800"><img src="img/hero.webp" width="2200" height="1238" alt="오렌지색 스튜디오에 실제 크기 비율로 나란히 선 세탁기 선반, 경량랙, 스피드랙, 볼트앵글, 중량랙, 파렛트랙" fetchpriority="high"></picture>
+  <div class="d"><a href="#p-washer" style="left:5.7%;--rw:8.8vw;--rh:17vw">세탁기·건조기</a><a href="#p-light" style="left:18.1%;--rw:11vw;--rh:16vw">경량랙</a><a href="#p-speed" style="left:31.8%;--rw:9.4vw;--rh:16vw">스피드랙</a><a href="#p-bolt" style="left:45.4%;--rw:11vw;--rh:18vw">볼트앵글</a><a href="#p-heavy" style="left:62.8%;--rw:16vw;--rh:18vw">중량랙</a><a href="#p-pallet" style="left:86.8%;--rw:24vw;--rh:31vw">파렛트랙</a></div>
+  <div class="m"><a href="#p-washer" style="left:16.4%">세탁기 선반</a><a href="#p-light" style="left:46%">경량랙</a><a href="#p-speed" style="left:80.7%">스피드랙</a></div>
+ </div>
 </section>
 
-<!-- ===== TRUST BAR ===== -->
-<section class="trust-bar">
-  <div class="container">
-    <div class="trust-items">
-      <div class="trust-item">
-        <div class="trust-icon">🚚</div>
-        전국 무료배송
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">🏭</div>
-        국내 자체 생산
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">📐</div>
-        맞춤 제작 가능
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">📞</div>
-        전문 상담 지원
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">💰</div>
-        대량구매 할인
-      </div>
-    </div>
-  </div>
+<style>
+.ds{background:var(--p);padding:clamp(64px,8vw,128px) var(--g) clamp(48px,6vw,96px)}
+.dsh{display:flex;flex-wrap:wrap;gap:16px 64px;align-items:end;justify-content:space-between}
+.dsh p{max-width:25em;font-size:18px}
+.dsw{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:clamp(24px,4vw,72px);margin-top:clamp(20px,3vw,44px);align-items:center}
+.stage{position:relative}
+.stage svg{width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none}
+.dim{stroke:var(--n);stroke-width:1.6;fill:none}
+.num{font:800 25px var(--f);letter-spacing:-.03em;fill:var(--n)}
+.hdl{cursor:grab;touch-action:none}.hdl:active{cursor:grabbing}
+.hdl circle:last-child{fill:var(--o);stroke:var(--n);stroke-width:2.5;transition:r .15s}.hdl:hover circle:last-child{r:17px}
+.ctl{display:grid;gap:26px}
+.ctl fieldset{border:0;margin:0;padding:0}
+.ctl legend,.lab{font-size:15px;font-weight:700;padding:0;margin-bottom:10px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr)}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:50px;font-weight:700;font-size:16px;border:2px solid var(--n);margin-left:-2px;transition:background .15s}
+.seg label:first-of-type span{margin-left:0}
+.seg input:checked+span{background:var(--n);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--o);outline-offset:2px}
+.rg{display:grid;grid-template-columns:3em 1fr 104px;align-items:center;gap:16px;min-height:52px}
+.rg label{font-weight:700}
+.rg input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;--v:50%}
+.rg input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--n) var(--v),#b9c1cc var(--v))}
+.rg input[type=range]::-moz-range-track{height:6px;background:linear-gradient(90deg,var(--n) var(--v),#b9c1cc var(--v))}
+.rg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:34px;margin-top:-14px;background:var(--o);border:2.5px solid var(--n)}
+.rg input[type=range]::-moz-range-thumb{width:12px;height:30px;border-radius:0;background:var(--o);border:2.5px solid var(--n)}
+.nm{display:flex;align-items:baseline;border-bottom:2px solid var(--n)}
+.nm input{width:100%;border:0;background:none;padding:4px 0;font-weight:800;font-size:24px;letter-spacing:-.03em;text-align:right;appearance:textfield;-moz-appearance:textfield}
+.nm input::-webkit-inner-spin-button{appearance:none;-webkit-appearance:none}
+.nm i{flex:none;font-style:normal;font-size:14px;margin-left:4px}
+.stp2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.stp{display:grid;grid-template-columns:50px 1fr 50px;border:2px solid var(--n)}
+.stp button{border:0;background:none;min-height:48px;font-size:24px;font-weight:600;line-height:1;cursor:pointer}.stp button:hover{background:var(--n);color:#fff}
+.stp output{display:grid;place-items:center;font-weight:800;font-size:19px}
+.ctl .btn{width:100%;min-height:64px;font-size:19px;background:var(--o);color:var(--n);font-weight:800}
+.ctl .btn:hover{background:var(--n);color:#fff}
+.note{font-size:14px;line-height:1.55;color:var(--mute)}
+@media(max-width:980px){.dsw{grid-template-columns:1fr}.stage{margin:0 -8px}}
+@media(max-width:480px){.seg span{font-size:15px}.rg{grid-template-columns:2.4em 1fr 92px;gap:12px}.num{font-size:34px}}
+</style>
+<section class="ds" id="design" aria-labelledby="h-ds">
+ <div class="dsh"><h2 id="h-ds">직접 맞춰 보세요</h2><p>놓을 자리의 치수를 넣으면 선반이 바로 바뀝니다. 그림의 주황 손잡이를 끌어도 됩니다.</p></div>
+ <div class="dsw">
+  <div class="stage"><svg id="rk" viewBox="0 0 900 840" role="img" aria-label="설정한 치수로 그린 선반"></svg></div>
+  <form class="ctl" id="cf" onsubmit="return false">
+   <fieldset><legend>종류</legend><div class="seg" id="ty"><label><input type="radio" name="ty" value="light" checked><span>경량랙</span></label><label><input type="radio" name="ty" value="speed"><span>스피드랙</span></label><label><input type="radio" name="ty" value="bolt"><span>볼트앵글</span></label><label><input type="radio" name="ty" value="heavy"><span>중량랙</span></label></div></fieldset>
+   <fieldset id="cof" hidden><legend>색상</legend><div class="seg two"><label><input type="radio" name="co" value="블랙" checked><span>블랙</span></label><label><input type="radio" name="co" value="화이트"><span>화이트</span></label></div></fieldset>
+   <div>
+    <div class="rg"><label for="rW">가로</label><input type="range" id="rW" min="400" max="2400" step="10" value="1200"><span class="nm"><input type="number" id="nW" inputmode="numeric" aria-label="가로 mm"><i>mm</i></span></div>
+    <div class="rg"><label for="rD">깊이</label><input type="range" id="rD" min="250" max="900" step="10" value="450"><span class="nm"><input type="number" id="nD" inputmode="numeric" aria-label="깊이 mm"><i>mm</i></span></div>
+    <div class="rg"><label for="rH">높이</label><input type="range" id="rH" min="600" max="2400" step="10" value="1800"><span class="nm"><input type="number" id="nH" inputmode="numeric" aria-label="높이 mm"><i>mm</i></span></div>
+   </div>
+   <div class="stp2">
+    <div><p class="lab">단수</p><div class="stp"><button type="button" data-k="n" data-d="-1" aria-label="단수 줄이기">−</button><output id="oN">4단</output><button type="button" data-k="n" data-d="1" aria-label="단수 늘리기">+</button></div></div>
+    <div><p class="lab">수량</p><div class="stp"><button type="button" data-k="q" data-d="-1" aria-label="수량 줄이기">−</button><output id="oQ">1개</output><button type="button" data-k="q" data-d="1" aria-label="수량 늘리기">+</button></div></div>
+   </div>
+   <a class="btn" id="go" href="#quote">이 사양으로 견적 받기</a>
+   <p class="note">화면은 이해를 돕는 예시입니다. 제작 가능한 치수와 하중은 견적 때 확인해 드립니다. 파렛트랙과 세탁기 선반은 <a href="#quote">견적문의</a>로 알려주세요.</p>
+  </form>
+ </div>
 </section>
 
-<!-- ===== PRODUCTS ===== -->
-<section class="products" id="products">
-  <div class="container">
-    <div class="products-header fade-in">
-      <div class="section-label">Products</div>
-      <h2 class="section-title">주요 제품 라인업</h2>
-      <p class="section-desc">용도와 환경에 맞는 최적의 앵글선반을 선택하세요</p>
-    </div>
-    <div class="products-grid">
-
-      <div class="product-card fade-in">
-        <div class="product-thumb">
-          <span class="product-tag">BEST</span>
-          <svg viewBox="0 0 200 160" fill="none">
-            <rect x="30" y="10" width="6" height="140" rx="2" fill="#1B2A4A"/>
-            <rect x="164" y="10" width="6" height="140" rx="2" fill="#1B2A4A"/>
-            <rect x="28" y="10" width="144" height="4" rx="1" fill="#E8712B"/>
-            <rect x="28" y="50" width="144" height="4" rx="1" fill="#E8712B"/>
-            <rect x="28" y="90" width="144" height="4" rx="1" fill="#E8712B"/>
-            <rect x="28" y="130" width="144" height="4" rx="1" fill="#E8712B"/>
-            <rect x="28" y="146" width="144" height="4" rx="1" fill="#E8712B"/>
-          </svg>
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">경량랙 (철제선반)</h3>
-          <p class="product-desc">가정·사무실·창고 등 다양한 공간에 활용 가능한 무볼트 조립식 철제선반</p>
-          <div class="product-features">
-            <span class="product-feature">무볼트</span>
-            <span class="product-feature">간편조립</span>
-            <span class="product-feature">다용도</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card fade-in">
-        <div class="product-thumb">
-          <span class="product-tag">인기</span>
-          <svg viewBox="0 0 200 160" fill="none">
-            <rect x="30" y="10" width="6" height="140" rx="2" fill="#1B2A4A"/>
-            <rect x="164" y="10" width="6" height="140" rx="2" fill="#1B2A4A"/>
-            <rect x="28" y="10" width="144" height="5" rx="1" fill="#E8712B"/>
-            <rect x="28" y="50" width="144" height="5" rx="1" fill="#E8712B"/>
-            <rect x="28" y="90" width="144" height="5" rx="1" fill="#E8712B"/>
-            <rect x="28" y="145" width="144" height="5" rx="1" fill="#E8712B"/>
-            <rect x="50" y="18" width="100" height="28" rx="3" fill="#F0F1F3" stroke="#C8CCD4"/>
-            <rect x="50" y="58" width="100" height="28" rx="3" fill="#F0F1F3" stroke="#C8CCD4"/>
-          </svg>
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">스피드랙</h3>
-          <p class="product-desc">빠른 조립이 가능한 무볼트 스피드랙. 선반 높이 자유롭게 조절 가능</p>
-          <div class="product-features">
-            <span class="product-feature">높이조절</span>
-            <span class="product-feature">스피드조립</span>
-            <span class="product-feature">화이트/블랙</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card fade-in">
-        <div class="product-thumb">
-          <svg viewBox="0 0 200 160" fill="none">
-            <rect x="20" y="10" width="8" height="140" rx="2" fill="#1B2A4A"/>
-            <rect x="172" y="10" width="8" height="140" rx="2" fill="#1B2A4A"/>
-            <rect x="18" y="10" width="164" height="6" rx="1" fill="#E8712B"/>
-            <rect x="18" y="80" width="164" height="6" rx="1" fill="#E8712B"/>
-            <rect x="18" y="144" width="164" height="6" rx="1" fill="#E8712B"/>
-            <circle cx="24" cy="82" r="4" fill="#C8CCD4"/>
-            <circle cx="176" cy="82" r="4" fill="#C8CCD4"/>
-          </svg>
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">중량랙</h3>
-          <p class="product-desc">무거운 물품 보관에 적합한 고하중 철제선반. 공장·물류센터에 최적화</p>
-          <div class="product-features">
-            <span class="product-feature">고하중</span>
-            <span class="product-feature">산업용</span>
-            <span class="product-feature">내구성</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card fade-in">
-        <div class="product-thumb">
-          <svg viewBox="0 0 200 160" fill="none">
-            <rect x="30" y="10" width="6" height="140" rx="2" fill="#1B2A4A"/>
-            <rect x="164" y="10" width="6" height="140" rx="2" fill="#1B2A4A"/>
-            <rect x="28" y="10" width="144" height="4" rx="1" fill="#E8712B"/>
-            <rect x="28" y="50" width="144" height="4" rx="1" fill="#E8712B"/>
-            <rect x="28" y="146" width="144" height="4" rx="1" fill="#E8712B"/>
-            <circle cx="33" cy="12" r="3" fill="#C8CCD4"/>
-            <circle cx="167" cy="12" r="3" fill="#C8CCD4"/>
-            <circle cx="33" cy="52" r="3" fill="#C8CCD4"/>
-            <circle cx="167" cy="52" r="3" fill="#C8CCD4"/>
-            <line x1="33" y1="52" x2="33" y2="146" stroke="#1B2A4A" stroke-width="2" stroke-dasharray="4 4"/>
-            <line x1="167" y1="52" x2="167" y2="146" stroke="#1B2A4A" stroke-width="2" stroke-dasharray="4 4"/>
-          </svg>
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">볼트앵글</h3>
-          <p class="product-desc">420/620/630 볼트앵글. 견고한 체결로 안정적인 하중 지지</p>
-          <div class="product-features">
-            <span class="product-feature">볼트조립</span>
-            <span class="product-feature">초중량</span>
-            <span class="product-feature">맞춤제작</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card fade-in">
-        <div class="product-thumb">
-          <svg viewBox="0 0 200 160" fill="none">
-            <rect x="20" y="50" width="160" height="80" rx="4" fill="none" stroke="#1B2A4A" stroke-width="3"/>
-            <rect x="25" y="55" width="150" height="70" rx="2" fill="none" stroke="#C8CCD4" stroke-width="1" stroke-dasharray="6 3"/>
-            <rect x="60" y="130" width="80" height="10" rx="2" fill="#E8712B"/>
-            <rect x="50" y="140" width="100" height="4" rx="1" fill="#1B2A4A"/>
-            <rect x="70" y="70" width="60" height="40" rx="3" fill="#F0F1F3" stroke="#C8CCD4"/>
-            <rect x="80" y="80" width="40" height="20" rx="2" fill="#FFF8F2" stroke="#F59E4B"/>
-          </svg>
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">파렛트랙</h3>
-          <p class="product-desc">대형 물류 보관에 필수. 지게차 운용이 가능한 파렛트 랙 시스템</p>
-          <div class="product-features">
-            <span class="product-feature">물류창고</span>
-            <span class="product-feature">대용량</span>
-            <span class="product-feature">시공설치</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card fade-in">
-        <div class="product-thumb">
-          <span class="product-tag">NEW</span>
-          <svg viewBox="0 0 200 160" fill="none">
-            <rect x="30" y="20" width="6" height="120" rx="2" fill="#1B2A4A"/>
-            <rect x="164" y="20" width="6" height="120" rx="2" fill="#1B2A4A"/>
-            <rect x="28" y="20" width="144" height="4" rx="1" fill="#E8712B"/>
-            <rect x="28" y="136" width="144" height="4" rx="1" fill="#E8712B"/>
-            <!-- Washing machine -->
-            <rect x="55" y="40" width="90" height="90" rx="8" fill="#F0F1F3" stroke="#C8CCD4" stroke-width="2"/>
-            <circle cx="100" cy="88" r="25" fill="none" stroke="#C8CCD4" stroke-width="2"/>
-            <circle cx="100" cy="88" r="15" fill="none" stroke="#E2E4E8" stroke-width="1"/>
-            <rect x="60" y="46" width="30" height="6" rx="2" fill="#C8CCD4"/>
-          </svg>
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">세탁기/건조기 선반</h3>
-          <p class="product-desc">세탁기·건조기 상부 공간을 효율적으로 활용하는 맞춤 선반</p>
-          <div class="product-features">
-            <span class="product-feature">공간활용</span>
-            <span class="product-feature">가정용</span>
-            <span class="product-feature">사이즈별</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
+<style>
+.pr>h2{padding:clamp(64px,8vw,128px) var(--g) clamp(28px,4vw,56px)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr)}.pg+.pg{grid-template-columns:1.1fr 1.3fr 1.6fr}
+.pt{position:relative;display:block;overflow:hidden;text-decoration:none;color:var(--n);background:var(--bg)}
+.pt img{width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pt:hover img{transform:scale(1.035)}
+.pt>div{position:absolute;inset:0;padding:clamp(18px,2.2vw,36px)}
+.pt h3{font-size:clamp(24px,2.9vw,46px)}
+.pt p{margin-top:.5em;font-size:clamp(14px,1.15vw,18px);font-weight:600;line-height:1.5;max-width:21em}
+.pt b{position:absolute;left:clamp(18px,2.2vw,36px);bottom:clamp(16px,2vw,32px);font-weight:700;font-size:16px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.pt:hover b{text-decoration-thickness:4px}
+.pt.navy{color:#fff}.pt:focus-visible{outline-offset:-6px}
+.sub{padding:24px var(--g);font-weight:600}
+@media(max-width:760px){.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.pg,.pg+.pg{display:contents}.pt{flex:0 0 82vw;scroll-snap-align:start;height:104vw}.pt img{height:100%;object-fit:cover;object-position:50% 100%}
+.pt h3{font-size:32px}.pt p{font-size:16px}}
+</style>
+<section class="pr" id="products" aria-labelledby="h-pr">
+ <h2 id="h-pr">집, 사무실, 창고, 물류센터.<br>쓰는 곳마다 맞는 선반</h2>
+ <div class="rail" tabindex="-1">
+ <div class="pg">
+  <a class="pt" id="p-light" href="#quote" data-p="경량랙 (철제선반)" style="--bg:var(--o)"><img src="img/light.webp" width="1200" height="1500" loading="lazy" alt="책과 상자를 올린 흰색 경량랙"><div><h3>경량랙</h3><p>볼트 없이 조립하는 철제선반. 가정, 사무실, 창고 어디든 씁니다.</p><b>견적 문의</b></div></a>
+  <a class="pt" id="p-speed" href="#quote" data-p="스피드랙 (무볼트)" style="--bg:#dfe3e7"><img src="img/speed.webp" width="1200" height="1500" loading="lazy" alt="수납함과 상자를 올린 검은색 스피드랙"><div><h3>스피드랙</h3><p>빠르게 조립하고, 선반 높이는 원하는 대로. 화이트와 블랙이 있습니다.</p><b>견적 문의</b></div></a>
+  <a class="pt" id="p-washer" href="#quote" data-p="세탁기/건조기 선반" style="--bg:#8fa3bb"><img src="img/washer.webp" width="1200" height="1500" loading="lazy" alt="드럼세탁기 위로 세 단이 올라간 흰색 선반"><div><h3>세탁기·건조기 선반</h3><p>비어 있던 세탁기 위 공간을 수납으로 바꾸는 새 제품입니다.</p><b>견적 문의</b></div></a>
+ </div>
+ <div class="pg">
+  <a class="pt navy" id="p-bolt" href="#quote" data-p="볼트앵글 (420/620/630)" style="--bg:var(--n2)"><img src="img/bolt.webp" width="1100" height="1500" loading="lazy" alt="아연 도금 색상의 볼트 체결식 앵글선반"><div><h3>볼트앵글</h3><p>볼트로 단단히 체결합니다. 420, 620, 630 규격에 맞춤 제작.</p><b>견적 문의</b></div></a>
+  <a class="pt" id="p-heavy" href="#quote" data-p="중량랙" style="--bg:#dfe3e7"><img src="img/heavy.webp" width="1300" height="1500" loading="lazy" alt="큰 상자를 가득 올린 산업용 중량랙"><div><h3>중량랙</h3><p>무거운 물건을 보관하는 공장과 물류센터를 위한 고하중 선반입니다.</p><b>견적 문의</b></div></a>
+  <a class="pt" id="p-pallet" href="#quote" data-p="파렛트랙" style="--bg:#8fa3bb"><img src="img/pallet.webp" width="1600" height="1500" loading="lazy" alt="파렛트에 상자를 쌓아 올린 대형 파렛트랙"><div><h3>파렛트랙</h3><p>지게차로 넣고 빼는 대형 물류 보관 시스템. 시공과 설치까지 합니다.</p><b>견적 문의</b></div></a>
+ </div>
+ </div>
+ <p class="sub">부속품, MDF, 합판만 필요하신가요? <a class="txt" href="#quote" data-p="부속품/MDF/합판">따로 문의하기</a></p>
 </section>
 
-<!-- ===== WHY US ===== -->
-<section class="why-us" id="why">
-  <div class="container">
-    <div class="why-header fade-in">
-      <div class="section-label">Why Us</div>
-      <h2 class="section-title">나라앵글선반을 선택하는 이유</h2>
-      <p class="section-desc">합리적인 가격, 빠른 배송, 전문 상담으로 고객 만족을 추구합니다</p>
-    </div>
-    <div class="why-grid">
-      <div class="why-card fade-in">
-        <div class="why-card-icon">🏭</div>
-        <h3 class="why-card-title">국내 자체 생산</h3>
-        <p class="why-card-desc">국내에서 직접 생산하여 품질을 보증합니다. 중간 유통을 줄여 합리적인 가격으로 제공합니다.</p>
-      </div>
-      <div class="why-card fade-in">
-        <div class="why-card-icon">🚚</div>
-        <h3 class="why-card-title">전국 무료배송</h3>
-        <p class="why-card-desc">전국 어디서나 무료배송. 대량 주문도 빠르고 안전하게 배송해 드립니다.</p>
-      </div>
-      <div class="why-card fade-in">
-        <div class="why-card-icon">📐</div>
-        <h3 class="why-card-title">맞춤 설계</h3>
-        <p class="why-card-desc">공간과 용도에 맞는 맞춤 견적을 제공합니다. 원하는 사이즈로 제작이 가능합니다.</p>
-      </div>
-      <div class="why-card fade-in">
-        <div class="why-card-icon">💎</div>
-        <h3 class="why-card-title">최고 품질 보증</h3>
-        <p class="why-card-desc">엄선된 소재와 정밀한 가공으로 내구성이 뛰어난 제품만을 생산합니다.</p>
-      </div>
-      <div class="why-card fade-in">
-        <div class="why-card-icon">💰</div>
-        <h3 class="why-card-title">합리적 가격</h3>
-        <p class="why-card-desc">공장 직영으로 중간 마진을 제거하여 최저가에 고품질 제품을 제공합니다.</p>
-      </div>
-      <div class="why-card fade-in">
-        <div class="why-card-icon">🛠️</div>
-        <h3 class="why-card-title">A/S 보장</h3>
-        <p class="why-card-desc">구매 후에도 부품 교체 및 A/S를 지원합니다. 언제든 고객센터로 연락주세요.</p>
-      </div>
-    </div>
-  </div>
+<style>
+.why{background:var(--n2);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.why .pic{position:relative;min-height:560px}.why .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.why .tx{padding:clamp(56px,7vw,120px) var(--g)}
+.why h2{font-size:clamp(34px,4.3vw,68px)}
+.why dl{margin-top:clamp(32px,4vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,2.6vw,42px) clamp(24px,3vw,48px)}
+.why dt{font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1.3}
+.why dd{margin-top:6px;color:#cfd6e4;font-size:16px;line-height:1.6}
+@media(max-width:900px){.why{grid-template-columns:1fr}.why .pic{min-height:0;aspect-ratio:1/1}}
+@media(max-width:480px){.why dl{grid-template-columns:1fr}}
+</style>
+<section class="why navy" id="why" aria-labelledby="h-why">
+ <div class="pic"><img src="img/macro.webp" width="1500" height="1700" loading="lazy" alt="기둥의 타공 구멍과 볼트 체결부를 가까이서 본 모습"></div>
+ <div class="tx"><h2 id="h-why">기둥 하나까지<br>국내에서 만듭니다</h2>
+ <dl><div><dt>국내 자체 생산</dt><dd>업력 7년이 넘는 앵글선반 전문기업입니다. 직접 생산하며 품질을 관리합니다.</dd></div>
+ <div><dt>맞춤 설계</dt><dd>공간과 용도에 맞는 사이즈로 제작합니다.</dd></div>
+ <div><dt>전국 무료배송</dt><dd>대량 주문도 빠르고 안전하게 보내드립니다.</dd></div>
+ <div><dt>공장 직영 가격</dt><dd>중간 유통을 줄여 합리적인 가격에 드립니다.</dd></div>
+ <div><dt>대량구매 할인</dt><dd>수량을 알려주시면 할인된 견적을 드립니다.</dd></div>
+ <div><dt>A/S 지원</dt><dd>구매 후에도 부품 교체와 A/S를 도와드립니다.</dd></div></dl></div>
 </section>
 
-<!-- ===== QUOTE ===== -->
-<section class="quote-section" id="quote">
-  <div class="container">
-    <div class="quote-card fade-in">
-      <div class="quote-info">
-        <div class="section-label">Inquiry</div>
-        <h2 class="section-title">무료 견적 문의</h2>
-        <p class="section-desc">필요한 제품과 규격을 알려주시면 최적의 견적을 빠르게 안내해 드립니다.</p>
-        <ul class="quote-steps">
-          <li class="quote-step">
-            <div class="quote-step-num">1</div>
-            <div class="quote-step-text"><strong>견적 요청</strong> — 필요한 제품과 수량을 알려주세요</div>
-          </li>
-          <li class="quote-step">
-            <div class="quote-step-num">2</div>
-            <div class="quote-step-text"><strong>견적 확인</strong> — 당일 내 맞춤 견적서를 발송합니다</div>
-          </li>
-          <li class="quote-step">
-            <div class="quote-step-num">3</div>
-            <div class="quote-step-text"><strong>주문/배송</strong> — 결제 확인 후 빠른 출고를 진행합니다</div>
-          </li>
-        </ul>
-      </div>
-      <div class="quote-form-wrap">
-        <h3 class="quote-form-title">견적 요청서</h3>
-        <div class="form-row">
-          <div class="form-group">
-            <label>이름 / 업체명</label>
-            <input type="text" placeholder="홍길동 / (주)OO기업">
-          </div>
-          <div class="form-group">
-            <label>연락처</label>
-            <input type="tel" placeholder="010-0000-0000">
-          </div>
-        </div>
-        <div class="form-group">
-          <label>이메일</label>
-          <input type="email" placeholder="example@email.com">
-        </div>
-        <div class="form-group">
-          <label>관심 제품</label>
-          <select>
-            <option value="">제품을 선택해 주세요</option>
-            <option>경량랙 (철제선반)</option>
-            <option>스피드랙 (무볼트)</option>
-            <option>중량랙</option>
-            <option>볼트앵글 (420/620/630)</option>
-            <option>파렛트랙</option>
-            <option>세탁기/건조기 선반</option>
-            <option>부속품/MDF/합판</option>
-            <option>기타</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>요청사항</label>
-          <textarea rows="3" placeholder="원하시는 규격, 수량, 설치 환경 등을 자유롭게 작성해 주세요"></textarea>
-        </div>
-        <button class="btn-submit" onclick="sendQuote()">견적 요청하기</button>
-      </div>
-    </div>
-  </div>
+<style>
+.qt{padding:clamp(64px,8vw,128px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,6vw,110px);align-items:start}
+.qt .l{position:sticky;top:48px}
+.qt ol{margin-top:clamp(28px,3vw,48px);display:grid;gap:20px;counter-reset:s}
+.qt li{display:grid;grid-template-columns:44px 1fr;counter-increment:s}
+.qt li::before{content:counter(s);font-weight:800;font-size:30px;line-height:1.1;letter-spacing:-.04em}
+.qt li b{display:block;font-weight:800;font-size:19px;letter-spacing:-.03em;line-height:1.4}
+.fd{margin-bottom:28px}.fr{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.fd label{display:block;font-weight:700;font-size:15px}.fd label i{font-style:normal;font-weight:500;color:var(--mute);margin-left:6px}
+.fd input,.fd select,.fd textarea,.out textarea{width:100%;min-height:54px;padding:10px 0;border:0;border-bottom:2px solid var(--n);border-radius:0;background:none;font-size:19px;font-weight:600}
+.fd select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%230d1833' stroke-width='2.5'/%3E%3C/svg%3E") right center no-repeat;padding-right:26px}
+.fd textarea{min-height:132px;resize:vertical;line-height:1.5}
+.fd ::placeholder{color:#6b7488;font-weight:500}
+.fd :is(input,select,textarea):focus{outline:0;box-shadow:0 3px 0 var(--o);border-color:var(--o)}
+.fd [aria-invalid=true]{border-color:#c81e00}
+.ag{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px;margin-bottom:24px}
+.ag input{width:22px;height:22px;margin:2px 0;accent-color:var(--n)}
+.ag summary{cursor:pointer;color:var(--mute);text-decoration:underline;text-underline-offset:4px}
+#qf .btn{width:100%;min-height:68px;font-size:20px;font-weight:800;background:var(--o);color:var(--n)}#qf .btn:hover{background:var(--n);color:#fff}
+.msg{font-weight:700;margin-top:14px;min-height:1.65em}.msg.err{color:#c81e00}
+.out{background:var(--p);padding:24px;margin-top:8px}.out textarea{border:0;min-height:170px;font-size:16px;font-weight:500;line-height:1.55}
+.out div{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.fq{border-top:2px solid var(--n);margin:0 var(--g);padding:clamp(48px,6vw,96px) 0 clamp(64px,8vw,128px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,6vw,110px)}
+.fq h2{font-size:clamp(32px,3.6vw,56px)}
+.fq details{border-bottom:1px solid var(--line)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:700;font-size:20px;letter-spacing:-.03em;line-height:1.4}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"";flex:none;width:18px;height:18px;margin-top:5px;background:linear-gradient(var(--n),var(--n)) center/100% 2.5px no-repeat,linear-gradient(var(--n),var(--n)) center/2.5px 100% no-repeat;transition:transform .25s}
+.fq details[open] summary::after{transform:rotate(45deg)}
+.fq details p{padding:0 40px 24px 0}
+@media(max-width:900px){.qt,.fq{grid-template-columns:1fr}.qt .l{position:static}}
+@media(max-width:480px){.fr{grid-template-columns:1fr}}
+</style>
+<section class="qt" id="quote" aria-labelledby="h-qt">
+ <div class="l"><h2 id="h-qt">견적은 무료,<br>회신은 당일</h2>
+ <ol><li><div><b>견적 요청</b>필요한 제품과 수량을 알려주세요.</div></li><li><div><b>견적 확인</b>당일 안에 맞춤 견적서를 보내드립니다.</div></li><li><div><b>주문과 배송</b>결제를 확인하면 빠르게 출고합니다.</div></li></ol></div>
+ <form id="qf" novalidate>
+  <input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <div class="fr"><div class="fd"><label for="qn">이름 또는 업체명</label><input id="qn" name="name" autocomplete="name" required></div><div class="fd"><label for="qp">연락처</label><input id="qp" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div></div>
+  <div class="fr"><div class="fd"><label for="qe">이메일<i>선택</i></label><input id="qe" name="email" type="email" autocomplete="email"></div><div class="fd"><label for="qs">관심 제품</label><select id="qs" name="product" required><option value="">선택해 주세요</option><option>경량랙 (철제선반)</option><option>스피드랙 (무볼트)</option><option>중량랙</option><option>볼트앵글 (420/620/630)</option><option>파렛트랙</option><option>세탁기/건조기 선반</option><option>부속품/MDF/합판</option><option>기타</option></select></div></div>
+  <div class="fd"><label for="qm">규격, 수량, 설치 환경<i>선택</i></label><textarea id="qm" name="message" placeholder="예) 가로 1200 × 깊이 450 × 높이 1800mm, 4단, 2개"></textarea></div>
+  <div class="ag"><input type="checkbox" id="qa" name="agree" required><div><label for="qa">견적 안내를 위한 개인정보 수집과 이용에 동의합니다.</label><details><summary>내용 보기</summary>수집 항목은 이름(업체명), 연락처, 이메일, 요청사항이며 견적 안내와 상담에만 씁니다. 상담 완료 후 1년간 보관하고 파기합니다. 메일 전송은 FormSubmit(Devro LABS)에 맡기며 전송 내용은 그곳에 30일간 보관됩니다. 동의하지 않을 수 있지만, 그 경우 견적을 안내하기 어렵습니다.</details></div></div>
+  <button class="btn" type="submit">견적 요청하기</button>
+  <p class="msg" id="qmsg" role="status" aria-live="polite"></p>
+  <div class="out" id="out" hidden><textarea id="ot" readonly aria-label="작성한 견적 요청 내용"></textarea><div><a class="btn" id="om" href="mailto:narastore@kakao.com">메일로 보내기</a><button class="txt" id="oc" type="button" style="background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px">내용 복사</button></div></div>
+ </form>
 </section>
+<section class="fq" id="faq" aria-labelledby="h-fq"><h2 id="h-fq">자주 묻는 질문</h2><div>
+ <details open><summary>원하는 사이즈로 제작되나요?</summary><p>네. 공간과 용도에 맞춰 원하는 사이즈로 제작합니다. 가로, 깊이, 높이와 단수를 알려주세요.</p></details>
+ <details><summary>배송비가 있나요?</summary><p>전국 무료배송입니다.</p></details>
+ <details><summary>견적은 언제 받을 수 있나요?</summary><p>요청하신 당일 안에 맞춤 견적서를 보내드립니다. 상담 시간은 평일 10시부터 17시까지입니다.</p></details>
+ <details><summary>볼트 없이 조립하는 제품은 무엇인가요?</summary><p>경량랙과 스피드랙입니다. 스피드랙은 선반 높이도 자유롭게 바꿀 수 있습니다.</p></details>
+ <details><summary>구매한 뒤 부품만 바꿀 수 있나요?</summary><p>네. 부품 교체와 A/S를 지원합니다. 1811-2675로 연락해 주세요.</p></details>
+</div></section>
+</main>
 
-<!-- ===== CONTACT ===== -->
-<section class="contact-section" id="contact">
-  <div class="container">
-    <div class="products-header fade-in" style="margin-bottom:48px">
-      <div class="section-label">Contact</div>
-      <h2 class="section-title">고객센터</h2>
-      <p class="section-desc">궁금한 점이 있으시면 언제든 연락주세요</p>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-card fade-in">
-        <div class="contact-card-icon">📞</div>
-        <div class="contact-card-highlight">1811-2675</div>
-        <h3 class="contact-card-title">전화 상담</h3>
-        <p class="contact-card-desc">
-          평일 10:00 ~ 17:00<br>
-          점심 12:00 ~ 13:00<br>
-          주말/공휴일 휴무
-        </p>
-      </div>
-      <div class="contact-card fade-in">
-        <div class="contact-card-icon">✉️</div>
-        <div class="contact-card-highlight" style="font-size:18px">narastore@kakao.com</div>
-        <h3 class="contact-card-title">이메일 문의</h3>
-        <p class="contact-card-desc">
-          이메일로 견적 및<br>
-          제품 문의를 보내주시면<br>
-          빠르게 답변드립니다
-        </p>
-      </div>
-      <div class="contact-card fade-in">
-        <div class="contact-card-icon">🏦</div>
-        <div class="contact-card-highlight" style="font-size:16px">국민 437201-04-251311</div>
-        <h3 class="contact-card-title">입금 계좌</h3>
-        <p class="contact-card-desc">
-          예금주: 홍재민(나라)<br>
-          국민은행
-        </p>
-      </div>
-      <div class="contact-card fade-in">
-        <div class="contact-card-icon">📍</div>
-        <div class="contact-card-highlight" style="font-size:15px">경기도 남양주시</div>
-        <h3 class="contact-card-title">오시는 길</h3>
-        <p class="contact-card-desc">
-          경기도 남양주시 늘을2로 20,<br>
-          805호 (호평동, CH리베로빌딩)
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-top">
-      <div>
-        <a href="#" class="logo" style="margin-bottom:12px">
-          <div class="logo-icon"></div>
-          <div class="logo-text" style="color:white">나라<span>앵글선반</span></div>
-        </a>
-        <p class="footer-desc">
-          경량랙, 중량랙, 스피드랙, 볼트앵글, 파렛트랙 등<br>
-          앵글선반 전문 기업 나라앵글선반입니다.<br>
-          합리적인 가격과 빠른 배송으로 고객만족을 실현합니다.
-        </p>
-        <div class="footer-info">
-          상호: 나라 &nbsp;|&nbsp; 대표: 홍재민<br>
-          사업자등록번호: 649-66-00188<br>
-          통신판매업신고: 제2018-호평평내-036호<br>
-          개인정보관리책임자: 홍재민<br>
-          이메일: narastore@kakao.com<br>
-          주소: 경기도 남양주시 늘을2로 20, 805호(호평동, CH리베로빌딩)
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4 class="footer-col-title">제품안내</h4>
-        <ul>
-          <li><a href="#products">경량랙 (철제선반)</a></li>
-          <li><a href="#products">스피드랙</a></li>
-          <li><a href="#products">중량랙</a></li>
-          <li><a href="#products">볼트앵글</a></li>
-          <li><a href="#products">파렛트랙</a></li>
-          <li><a href="#products">세탁기/건조기 선반</a></li>
-          <li><a href="#products">부속품/MDF/합판</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4 class="footer-col-title">고객지원</h4>
-        <ul>
-          <li><a href="#quote">견적문의</a></li>
-          <li><a href="#contact">고객센터</a></li>
-          <li><a href="#">이용약관</a></li>
-          <li><a href="#">개인정보처리방침</a></li>
-          <li><a href="#">사업자정보확인</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2025 나라앵글선반. All rights reserved.</span>
-      <span>
-        <a href="#">이용약관</a> &nbsp;|&nbsp;
-        <a href="#">개인정보처리방침</a>
-      </span>
-    </div>
-  </div>
+<style>
+.ft{background:var(--o);padding:clamp(48px,6vw,96px) var(--g) 32px}
+.ft .big{display:block;font-weight:800;font-size:20.7vw;line-height:.9;letter-spacing:-.065em;margin-left:-.05em;text-decoration:none;font-variant-numeric:lining-nums;white-space:nowrap}
+.ft .big:hover{color:#fff}
+.ft .ln{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,4vw,64px);margin:clamp(28px,4vw,64px) 0 clamp(40px,6vw,88px);font-size:18px;font-weight:600;line-height:1.6}
+.ft .ln b{display:block;font-weight:800;font-size:21px;letter-spacing:-.03em}
+.biz{border-top:2px solid var(--n);padding-top:22px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;font-weight:600}
+.biz a{text-underline-offset:4px}
+.mb{display:none}
+@media(max-width:760px){.ft{padding-bottom:104px}.ft .ln{grid-template-columns:1fr}
+.mb{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.5fr;padding-bottom:env(safe-area-inset-bottom);background:var(--n);transform:translateY(110%);transition:transform .3s}.mb.on{transform:none}
+.mb a{display:grid;place-items:center;min-height:58px;color:#fff;font-weight:700;text-decoration:none}.mb a+a{background:var(--o);color:var(--n);font-weight:800}}
+</style>
+<footer class="ft" id="contact">
+ <a class="big" href="tel:18112675" aria-label="전화 상담 1811-2675">1811-2675</a>
+ <div class="ln"><p><b>전화 상담</b>평일 10:00~17:00<br>점심 12:00~13:00, 주말·공휴일 휴무</p><p><b>이메일</b><a href="mailto:narastore@kakao.com">narastore@kakao.com</a></p><p><b>오시는 길</b>경기도 남양주시 늘을2로 20, 805호<br>(호평동, CH리베로빌딩) <a href="https://map.naver.com/p/search/%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C%20%EB%8A%98%EC%9D%842%EB%A1%9C%2020" target="_blank" rel="noopener">지도 보기</a></p></div>
+ <div class="biz"><span>상호 나라</span><span>대표 홍재민</span><span>사업자등록번호 649-66-00188</span><span>통신판매업신고 제2018-호평평내-036호</span><span>개인정보관리책임자 홍재민</span><a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=6496600188" target="_blank" rel="noopener">사업자정보확인</a><a href="privacy.html">개인정보처리방침</a><span>제품 이미지는 3D 예시이며 실제와 다를 수 있습니다.</span><span>© 2026 나라앵글선반</span></div>
 </footer>
-
-<!-- ===== SCROLL TO TOP ===== -->
-<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="mb" id="mb"><a href="tel:18112675">전화 상담</a><a href="#quote">무료 견적 받기</a></div>
 
 <script>
-// Header scroll effect
-const header = document.getElementById('header');
-const scrollTopBtn = document.getElementById('scrollTop');
-window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 50);
-  scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
-});
+{
+/* 견적 요청은 FormSubmit을 거쳐 아래 메일로 도착합니다.
+   처음 한 번, 이 메일로 온 확인 메일에서 활성화 버튼을 눌러야 접수가 시작됩니다.
+   활성화 뒤 받은 임의 문자열을 MAILTO 대신 ENDPOINT에 넣으면 전송 주소에서 메일 주소를 숨길 수 있습니다. */
+const MAILTO='narastore@kakao.com', ENDPOINT='https://formsubmit.co/ajax/'+MAILTO;
+const $=i=>document.getElementById(i), RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// Mobile menu
-function toggleMobile() {
-  document.getElementById('mobileNav').classList.toggle('open');
+/* ---------- 선반 설계 ---------- */
+const S={ty:'light',co:'블랙',W:1200,D:450,H:1800,n:4,q:1}, LIM={W:[400,2400],D:[250,900],H:[600,2400]};
+/* post 기둥폭, th 선반두께, 면별 색 [앞,옆,위,아래] */
+const WHITE=[['#f6f7f8','#c9d0d8'],['#ffffff','#cdd3da','#eceff2','#aab3be'],'#7d8898'],BLACK=[['#2a2c31','#131418'],['#26282d','#101114','#3b3e45','#0b0c0e'],'#8a909b'];
+const T={light:{nm:'경량랙',opt:'경량랙 (철제선반)',p:38,th:32,c:WHITE,step:50,s:[8,26]},
+speed:{nm:'스피드랙',opt:'스피드랙 (무볼트)',p:36,th:46,c:BLACK,step:42,s:[10,22]},
+bolt:{nm:'볼트앵글',opt:'볼트앵글 (420/620/630)',p:50,th:40,c:[['#b4bbc3','#87919c'],['#bcc3ca','#8a949f','#d3d8dd','#77818c'],'#5b6572'],step:34,s:[9,10],two:1},
+heavy:{nm:'중량랙',opt:'중량랙',p:62,th:92,c:[['#5d6f88','#3e4d63'],['#f6f7f8','#c5ccd4','#dcc49b','#a88f68'],'#26334a'],step:54,s:[9,26],two:1}};
+const YAW=.42, cy=Math.cos(YAW), sy=Math.sin(YAW), EYE=1500, svg=$('rk');
+let cam={}, drag=null;
+function proj(x,y,z){ x-=S.W/2; y-=S.D/2; const X=x*cy+y*sy, Y=-x*sy+y*cy, k=cam.f/(cam.d+Y); return [cam.x+X*k, cam.y-(z-EYE)*k]; }
+const poly=(pts,f,o='')=>'<path d="M'+pts.map(p=>{const q=proj(...p);return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'Z" fill="'+f+'"'+o+'/>';
+/* 카메라가 오른쪽 앞에 있으므로 앞, 오른쪽, 위 또는 아래 면만 그립니다 */
+function box(x,y,z,w,d,h,c){ const X=x+w,Y=y+d,Z=z+h; let s='';
+ if(Z<EYE) s+=poly([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],c[2]);
+ if(z>EYE) s+=poly([[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]],c[3]||c[1]);
+ return s+poly([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],c[1])+poly([[x,y,z],[X,y,z],[X,y,Z],[x,y,Z]],c[0]); }
+function holes(t,fn){ let d=''; const a=t.two?[.33,.67]:[.5], [w,h]=t.s;
+ for(let z=34;z<S.H-24;z+=t.step) for(const r of a){ const c=t.p*r, q=[[c-w/2,z-h/2],[c+w/2,z-h/2],[c+w/2,z+h/2],[c-w/2,z+h/2]].map(p=>proj(...fn(...p)));
+  d+='M'+q.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'; }
+ return '<path d="'+d+'" fill="'+t.c[2]+'"/>'; }
+function flangeX(t,x,y,c){ return poly([[x,y,0],[x+t.p,y,0],[x+t.p,y,S.H],[x,y,S.H]],c)+holes(t,(a,z)=>[x+a,y,z]); }
+function flangeY(t,x,y,c){ return poly([[x,y,0],[x,y+t.p,0],[x,y+t.p,S.H],[x,y,S.H]],c)+holes(t,(a,z)=>[x,y+a,z]); }
+const KR=['#cb9c66','#a67a49','#dfb988'],KR2=['#d8b184','#b48c5e','#e8ca9f'],BW=['#f2f4f6','#c6cdd5','#fff'],BN=['#22345a','#141f3a','#34487a'],BO=['#ff6a1c','#c94a06','#ff8b4d'];
+function goods(i,z,gap){ let s='',x=t0().p+28,end=S.W-t0().p-20,k=0; const L=[[KR,400,.62],[KR2,330,.5],[BW,360,.56],[BN,360,.56],[KR,300,.45],[BO,340,.5]], dep=Math.min(S.D-70,330);
+ const mh=Math.min(gap*.8,400); if(mh<70||i%4==3) return '';
+ while(k<7){ const [c,w,r]=L[(i*2+k)%6], ww=Math.min(w,end-x); if(ww<170) break; const h=Math.max(60,Math.min(mh,w*.8*r/.5*.75)); s+=box(x,36,z,ww,dep,h,c);
+  if(c==KR||c==KR2) s+=poly([[x+ww/2-24,35,z+h-Math.min(56,h*.4)],[x+ww/2+24,35,z+h-Math.min(56,h*.4)],[x+ww/2+24,35,z+h],[x+ww/2-24,35,z+h]],'#ead7b3');
+  else s+=box(x-6,28,z+h,ww+12,dep+16,18,c==BW?BN:c==BO?BN:BO);
+  x+=ww+46; k++; if((i+k)%3==2) x+=150; }
+ return s; }
+function t0(){ const t=T[S.ty]; return S.ty=='speed'&&S.co=='화이트'?{...t,c:WHITE}:t; }
+const mm=n=>n.toLocaleString('ko-KR');
+function draw(){
+ const t=t0(), big=.38*2400+.62*Math.max(S.H*1.08,S.W*.98+S.D*.45), k=690/big; cam={d:6200,f:6200*k,x:425,y:0}; cam.y=672-(EYE)*k*1.0;
+ const base=Math.max(proj(0,0,0)[1],proj(S.W,0,0)[1]); cam.y+=735-base;
+ const {W,D,H}=S,p=t.p,[pf,ps]=t.c[0]; let s='<defs><filter id="bl" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="13"/></filter></defs>';
+ s+=poly([[20,-10,0],[W+240,60,0],[W+300,D+130,0],[60,D+60,0]],'#0d1833',' opacity=".26" filter="url(#bl)"');
+ s+=flangeY(t,0,D-p,ps)+flangeX(t,0,D,pf)+flangeX(t,W-p,D,pf);
+ const gap=(H-70-t.th)/(S.n-1), sh=[]; for(let i=0;i<S.n;i++) sh.push([i,70+i*gap]);
+ sh.sort((a,b)=>Math.abs(b[1]-EYE)-Math.abs(a[1]-EYE));
+ s+=flangeY(t,0,0,ps);
+ for(const [i,z] of sh){ const top=z+t.th, g=i<S.n-1?goods(i,top,gap-t.th):'', b=box(3,3,z,W-6,D-6,t.th,t.c[1]);
+  /* 위 선반이 드리우는 그늘 */
+  const sd=top<EYE&&i<S.n-1?poly([[3,D*.35,top],[W-3,D*.35,top],[W-3,D-3,top],[3,D-3,top]],'#0d1833',' opacity=".10"'):'';
+  s+=top<EYE?b+sd+g:g+b; }
+ s+=flangeY(t,W,D-p,ps)+flangeX(t,0,0,pf)+flangeY(t,W,0,ps)+flangeX(t,W-p,0,pf);
+ if(S.ty=='bolt') for(const [i,z] of sh) for(const x of [17,33,W-33,W-17]) for(const dz of [10,30]){ const q=proj(x,0,z+dz); s+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(8*k).toFixed(1)+'" fill="#eef1f4" stroke="#6b7582" stroke-width=".8"/>'; }
+ /* 치수선 */
+ const a=proj(0,0,0),b=proj(W,0,0),c=proj(W,D,0),o=30, ax=a[0],bx=b[0], ln=(x1,y1,x2,y2)=>{const l=Math.hypot(x2-x1,y2-y1),nx=-(y2-y1)/l*8,ny=(x2-x1)/l*8;return '<path class="dim" d="M'+[x1,y1]+'L'+[x2,y2]+'M'+[x1-nx,y1-ny]+'L'+[x1+nx,y1+ny]+'M'+[x2-nx,y2-ny]+'L'+[x2+nx,y2+ny]+'"/>'};
+ s+=ln(ax,a[1]+o,bx,b[1]+o)+'<text class="num" text-anchor="middle" x="'+(ax+bx)/2+'" y="'+((a[1]+b[1])/2+o+36)+'">'+mm(W)+'</text>';
+ s+=ln(bx+20,b[1]+o,c[0]+20,c[1]+o)+'<text class="num" x="'+((bx+c[0])/2+36)+'" y="'+((b[1]+c[1])/2+o+26)+'">'+mm(D)+'</text>';
+ const e=proj(0,0,H), hx=Math.min(ax,e[0])-40;
+ s+=ln(hx,a[1],hx,e[1])+'<text class="num" text-anchor="middle" transform="translate('+(hx-16)+' '+(a[1]+e[1])/2+') rotate(-90)">'+mm(H)+'</text>';
+ const keep=svg.querySelector('#hd'); 
+ if(!keep){ svg.innerHTML='<g id="rg"></g><g id="hd"><g class="hdl" data-h="W"><circle r="34" fill="transparent"/><circle r="14"/></g><g class="hdl" data-h="H"><circle r="34" fill="transparent"/><circle r="14"/></g></g>'; }
+ $('rg').innerHTML=s;
+ const [hw,hh]=svg.querySelectorAll('.hdl'); hw.setAttribute('transform','translate('+bx+' '+(b[1]+o)+')'); hh.setAttribute('transform','translate('+hx+' '+e[1]+')');
+ svg.setAttribute('aria-label',t.nm+' 가로 '+W+', 깊이 '+D+', 높이 '+H+'mm, '+S.n+'단');
 }
-function closeMobile() {
-  document.getElementById('mobileNav').classList.remove('open');
+function sync(skip){ for(const k of 'WDH'){ const r=$('r'+k),n=$('n'+k),[a,b]=LIM[k]; r.value=S[k]; r.style.setProperty('--v',(S[k]-a)/(b-a)*100+'%'); if(skip!==n) n.value=S[k]; }
+ $('oN').textContent=S.n+'단'; $('oQ').textContent=S.q+'개'; $('cof').hidden=S.ty!='speed'; }
+let raf=0; const paint=()=>{ if(!raf) raf=requestAnimationFrame(()=>{raf=0;draw()}) };
+const set=(k,v,skip)=>{ const [a,b]=LIM[k]; S[k]=Math.min(b,Math.max(a,Math.round(v/10)*10)); fixN(); sync(skip); paint(); };
+const maxN=()=>Math.max(2,Math.min(8,Math.floor((S.H-70)/210)+1)), fixN=()=>{ S.n=Math.min(S.n,maxN()) };
+for(const k of 'WDH'){ $('r'+k).addEventListener('input',e=>{stop();set(k,+e.target.value)}); const n=$('n'+k);
+ n.addEventListener('input',()=>{stop(); const v=+n.value; if(v>=LIM[k][0]&&v<=LIM[k][1]) set(k,v,n)}); n.addEventListener('change',()=>set(k,+n.value||S[k])); }
+$('cf').addEventListener('change',e=>{ if(e.target.name=='ty'||e.target.name=='co'){ S[e.target.name]=e.target.value; sync(); paint(); } });
+$('cf').addEventListener('click',e=>{ const b=e.target.closest('[data-k]'); if(!b) return; stop(); const d=+b.dataset.d; if(b.dataset.k=='n') S.n=Math.min(maxN(),Math.max(2,S.n+d)); else S.q=Math.min(999,Math.max(1,S.q+d)); sync(); paint(); });
+svg.addEventListener('pointerdown',e=>{ const h=e.target.closest('.hdl'); if(!h) return; stop(); e.preventDefault(); h.setPointerCapture(e.pointerId); const u=900/svg.getBoundingClientRect().width; drag={k:h.dataset.h,x:e.clientX,y:e.clientY,v:S[h.dataset.h],s:u/(cam.f/cam.d)}; });
+svg.addEventListener('pointermove',e=>{ if(!drag) return; set(drag.k,drag.k=='W'?drag.v+(e.clientX-drag.x)*drag.s*1.5:drag.v+(drag.y-e.clientY)*drag.s*1.25); });
+for(const v of ['pointerup','pointercancel']) svg.addEventListener(v,()=>drag=null);
+/* 처음 화면에 들어올 때 한 번, 선반이 제 치수까지 늘어납니다 */
+let an=0; function stop(){ if(an){ cancelAnimationFrame(an); an=0; S.W=1200;S.H=1800;sync(); } }
+sync(); draw();
+if(!RM){ const io=new IntersectionObserver(es=>{ if(!es[0].isIntersecting) return; io.disconnect(); const b=performance.now(); const f=now=>{ const q=Math.min(1,(now-b)/1100), z=1-Math.pow(1-q,4); S.W=Math.round((700+500*z)/10)*10; S.H=Math.round((1100+700*z)/10)*10; sync(); draw(); an=q<1?requestAnimationFrame(f):0; }; an=requestAnimationFrame(f); },{threshold:.45}); io.observe(svg); }
+
+/* ---------- 견적 ---------- */
+const F=$('qf'), say=(t,c='')=>{ $('qmsg').textContent=t; $('qmsg').className='msg '+c };
+document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',()=>{ $('qs').value=a.dataset.p }));
+let auto='';
+$('go').addEventListener('click',()=>{ stop(); const t=T[S.ty], s=t.nm+(S.ty=='speed'?' '+S.co:'')+', 가로 '+S.W+' × 깊이 '+S.D+' × 높이 '+S.H+'mm, '+S.n+'단, '+S.q+'개', m=$('qm'); $('qs').value=t.opt; m.value=auto&&m.value.includes(auto)?m.value.replace(auto,s):(m.value?m.value+'\n':'')+s; auto=s; });
+F.addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
+F.addEventListener('submit',async e=>{ e.preventDefault(); $('out').hidden=true;
+ const need=[['name','이름 또는 업체명을 입력해 주세요.'],['phone','연락처를 입력해 주세요.'],['email','이메일 주소를 다시 확인해 주세요.'],['product','관심 제품을 선택해 주세요.'],['agree','개인정보 수집과 이용에 동의해 주세요.']];
+ for(const [k,m] of need){ const el=F.elements[k]; if(!el.checkValidity()||(k=='phone'&&!/^[0-9+\-\s]{9,16}$/.test(el.value.trim()))){ el.setAttribute('aria-invalid','true'); el.focus(); return say(k=='phone'&&el.value?'연락처는 숫자와 하이픈으로 입력해 주세요.':m,'err'); } }
+ const v=k=>F.elements[k].value.trim(), d={name:v('name'),phone:v('phone'),email:v('email'),product:v('product'),message:v('message')};
+ const body='이름/업체명: '+d.name+'\n연락처: '+d.phone+(d.email?'\n이메일: '+d.email:'')+'\n관심 제품: '+d.product+(d.message?'\n요청사항: '+d.message:'');
+ const subject='[견적 요청] '+d.product+' / '+d.name, b=F.querySelector('[type=submit]');
+ if(F.elements.hp.value) return;
+ const mail={'이름/업체명':d.name,'연락처':d.phone,'이메일':d.email||'-','관심 제품':d.product,'요청사항':d.message||'-',_subject:subject,_template:'table'};
+ if(d.email) mail._replyto=d.email;
+ b.disabled=true; say('보내는 중입니다.'); let ok=false;
+ try{ const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail),signal:AbortSignal.timeout(15000)}); const j=await r.json(); ok=r.ok&&String(j.success)==='true'; }catch{}
+ b.disabled=false;
+ if(ok){ F.reset(); auto=''; return say('견적 요청을 받았습니다. 곧 연락드리겠습니다.'); }
+ $('ot').value=body; $('om').href='mailto:'+MAILTO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body); $('out').hidden=false; say('자동 전송이 되지 않았습니다. 아래 버튼으로 메일을 보내거나 1811-2675로 전화해 주세요.','err'); $('om').focus(); });
+$('oc').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText($('ot').value); $('oc').textContent='복사했습니다'; }catch{ $('ot').focus(); $('ot').select(); } });
+
+/* 모바일 하단 버튼: 첫 화면과 견적 폼에서는 숨깁니다 */
+const seen={}, mo=new IntersectionObserver(es=>{ for(const x of es) seen[x.target.id||'hero']=x.isIntersecting; $('mb').classList.toggle('on',!seen.hero&&!seen.quote&&!seen.contact); });
+for(const x of [document.querySelector('.hero'),$('quote'),$('contact')]) mo.observe(x);
 }
-
-// Send quote via email
-function sendQuote() {
-  const form = document.querySelector('.quote-form-wrap');
-  const inputs = form.querySelectorAll('input');
-  const select = form.querySelector('select');
-  const textarea = form.querySelector('textarea');
-
-  const name = inputs[0].value.trim();
-  const phone = inputs[1].value.trim();
-  const email = inputs[2].value.trim();
-  const product = select.value;
-  const message = textarea.value.trim();
-
-  if (!name || !phone) {
-    alert('이름(업체명)과 연락처는 필수 입력사항입니다.');
-    return;
-  }
-
-  const subject = `[나라앵글선반 견적문의] ${name}님 견적 요청`;
-  const body = `안녕하세요, 나라앵글선반에 견적 문의드립니다.\n\n` +
-    `━━━━━━━━━━━━━━━━━━━━\n` +
-    `■ 이름/업체명: ${name}\n` +
-    `■ 연락처: ${phone}\n` +
-    `■ 이메일: ${email || '미입력'}\n` +
-    `■ 관심 제품: ${product || '미선택'}\n` +
-    `■ 요청사항:\n${message || '없음'}\n` +
-    `━━━━━━━━━━━━━━━━━━━━\n\n` +
-    `빠른 견적 회신 부탁드립니다.\n감사합니다.`;
-
-  const mailtoLink = `mailto:narastore@kakao.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  window.location.href = mailtoLink;
-}
-
-// Fade-in on scroll
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => entry.target.classList.add('visible'), i * 80);
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
