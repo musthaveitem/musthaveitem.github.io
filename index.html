@@ -262,7 +262,7 @@ h3{font-weight:800;letter-spacing:-.045em;line-height:1.15}
   <div class="fr"><div class="fd"><label for="qn">이름 또는 업체명</label><input id="qn" name="name" autocomplete="name" required></div><div class="fd"><label for="qp">연락처</label><input id="qp" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div></div>
   <div class="fr"><div class="fd"><label for="qe">이메일<i>선택</i></label><input id="qe" name="email" type="email" autocomplete="email"></div><div class="fd"><label for="qs">관심 제품</label><select id="qs" name="product" required><option value="">선택해 주세요</option><option>경량랙 (철제선반)</option><option>스피드랙 (무볼트)</option><option>중량랙</option><option>볼트앵글 (420/620/630)</option><option>파렛트랙</option><option>세탁기/건조기 선반</option><option>부속품/MDF/합판</option><option>기타</option></select></div></div>
   <div class="fd"><label for="qm">규격, 수량, 설치 환경<i>선택</i></label><textarea id="qm" name="message" placeholder="예) 가로 1200 × 깊이 450 × 높이 1800mm, 4단, 2개"></textarea></div>
-  <div class="ag"><input type="checkbox" id="qa" name="agree" required><div><label for="qa">견적 안내를 위한 개인정보 수집과 이용에 동의합니다.</label><details><summary>내용 보기</summary>수집 항목은 이름(업체명), 연락처, 이메일, 요청사항이며 견적 안내와 상담에만 씁니다. 상담 완료 후 1년간 보관하고 파기합니다. 메일 전송은 FormSubmit(Devro LABS)에 맡기며 전송 내용은 그곳에 30일간 보관됩니다. 동의하지 않을 수 있지만, 그 경우 견적을 안내하기 어렵습니다.</details></div></div>
+  <div class="ag"><input type="checkbox" id="qa" name="agree" required><div><label for="qa">견적 안내를 위한 개인정보 수집과 이용에 동의합니다.</label><details><summary>내용 보기</summary>수집 항목은 이름(업체명), 연락처, 이메일, 요청사항이며 견적 안내와 상담에만 씁니다. 상담 완료 후 1년간 보관하고 파기합니다. 메일 전송은 해외 업체인 Web3Forms(인도)에 맡기며, 접속 IP 등 전송 기록이 함께 저장됩니다. 동의하지 않을 수 있지만, 그 경우 견적을 안내하기 어렵습니다.</details></div></div>
   <button class="btn" type="submit">견적 요청하기</button>
   <p class="msg" id="qmsg" role="status" aria-live="polite"></p>
   <div class="out" id="out" hidden><textarea id="ot" readonly aria-label="작성한 견적 요청 내용"></textarea><div><a class="btn" id="om" href="mailto:narastore@kakao.com">메일로 보내기</a><button class="txt" id="oc" type="button" style="background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px">내용 복사</button></div></div>
@@ -299,10 +299,8 @@ h3{font-weight:800;letter-spacing:-.045em;line-height:1.15}
 
 <script>
 {
-/* 견적 요청은 FormSubmit을 거쳐 아래 메일로 도착합니다.
-   처음 한 번, 이 메일로 온 확인 메일에서 활성화 버튼을 눌러야 접수가 시작됩니다.
-   활성화 뒤 받은 임의 문자열을 MAILTO 대신 ENDPOINT에 넣으면 전송 주소에서 메일 주소를 숨길 수 있습니다. */
-const MAILTO='narastore@kakao.com', ENDPOINT='https://formsubmit.co/ajax/'+MAILTO;
+/* 견적 접수: Web3Forms를 거쳐 narastore@kakao.com으로 도착합니다. KEY는 공개되어도 되는 폼 식별 키입니다. */
+const MAILTO='narastore@kakao.com', ENDPOINT='https://api.web3forms.com/submit', KEY='ae7eb13a-8d94-4d53-b970-527fd8ec9480';
 const $=i=>document.getElementById(i), RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- 선반 설계 ---------- */
@@ -395,13 +393,15 @@ F.addEventListener('submit',async e=>{ e.preventDefault(); $('out').hidden=true;
  const body='이름/업체명: '+d.name+'\n연락처: '+d.phone+(d.email?'\n이메일: '+d.email:'')+'\n관심 제품: '+d.product+(d.message?'\n요청사항: '+d.message:'');
  const subject='[견적 요청] '+d.product+' / '+d.name, b=F.querySelector('[type=submit]');
  if(F.elements.hp.value) return;
- const mail={'이름/업체명':d.name,'연락처':d.phone,'이메일':d.email||'-','관심 제품':d.product,'요청사항':d.message||'-',_subject:subject,_template:'table'};
- if(d.email) mail._replyto=d.email;
- b.disabled=true; say('보내는 중입니다.'); let ok=false;
- try{ const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail),signal:AbortSignal.timeout(15000)}); const j=await r.json(); ok=r.ok&&String(j.success)==='true'; }catch{}
- b.disabled=false;
- if(ok){ F.reset(); auto=''; return say('견적 요청을 받았습니다. 곧 연락드리겠습니다.'); }
- $('ot').value=body; $('om').href='mailto:'+MAILTO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body); $('out').hidden=false; say('자동 전송이 되지 않았습니다. 아래 버튼으로 메일을 보내거나 1811-2675로 전화해 주세요.','err'); $('om').focus(); });
+ let why='';
+ const mail={access_key:KEY,subject,from_name:'나라앵글선반 홈페이지','이름/업체명':d.name,'연락처':d.phone,'이메일':d.email||'-','관심 제품':d.product,'요청사항':d.message||'-'};
+ if(d.email) mail.replyto=d.email;
+ if(ENDPOINT){ b.disabled=true; say('보내는 중입니다.'); let ok=false;
+  try{ const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail),signal:AbortSignal.timeout(25000)}), j=await r.json(); ok=j.success===true; if(!ok) why='접수 서버 오류입니다. ('+(j.message||j.body?.message||r.status)+')'; }
+  catch(x){ why=!/(^|\.)nrcorp\.co\.kr$/.test(location.hostname)?'미리보기 화면에서는 전송되지 않습니다. nrcorp.co.kr에서 보내주세요.':x.name==='TimeoutError'?'응답 시간이 초과되었습니다.':'접수 서버에 연결하지 못했습니다.'; }
+  b.disabled=false;
+  if(ok){ F.reset(); auto=''; return say('견적 요청을 받았습니다. 곧 연락드리겠습니다.'); } }
+ $('ot').value=body; $('om').href='mailto:'+MAILTO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body); $('out').hidden=false; ENDPOINT?say('자동 전송이 되지 않았습니다. '+why+' 급하시면 아래 버튼으로 메일을 보내거나 1811-2675로 전화해 주세요.','err'):say('요청서가 준비됐습니다. 아래 버튼을 눌러 메일로 보내주세요.'); $('om').focus(); });
 $('oc').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText($('ot').value); $('oc').textContent='복사했습니다'; }catch{ $('ot').focus(); $('ot').select(); } });
 
 /* 모바일 하단 버튼: 첫 화면과 견적 폼에서는 숨깁니다 */
